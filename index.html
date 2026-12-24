@@ -757,5 +757,110 @@
       `;
     }
   </script>
+  <!-- Firebase Auth (Google Sign-In) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut as firebaseSignOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // Replace these values with your Firebase Console > Project Settings > Your apps > Web config
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const ADMIN_EMAIL = "sanjithpranav2008@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    // Always show the Google account chooser popup
+    provider.setCustomParameters({ prompt: "select_account" });
+
+    // Remove the old placeholder listeners by cloning the buttons
+    function resetButton(id) {
+      const oldBtn = document.getElementById(id);
+      if (!oldBtn) return null;
+      const newBtn = oldBtn.cloneNode(true);
+      oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+      return newBtn;
+    }
+
+    const googleBtn = resetButton("google-signin-btn");
+    const desktopSignOut = resetButton("signout-btn");
+    const mobileSignOut = resetButton("mobile-signout-btn");
+
+    // Trigger real Google Sign-In popup
+    if (googleBtn) {
+      googleBtn.addEventListener("click", async () => {
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (err) {
+          console.error("Google Sign-In error:", err);
+          if (typeof showToast === "function") {
+            showToast("Sign-in failed: " + err.code);
+          }
+        }
+      });
+    }
+
+    // Real Firebase Sign-Out
+    async function handleSignOut() {
+      await firebaseSignOut(auth);
+      state.user = null;
+      document.getElementById("sidebar-admin-btn")?.classList.add("hidden");
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
+      if (typeof saveState === "function") saveState();
+      if (typeof showToast === "function") showToast("Signed out cleanly.");
+    }
+    desktopSignOut?.addEventListener("click", handleSignOut);
+    mobileSignOut?.addEventListener("click", handleSignOut);
+
+    // Sync UI automatically whenever auth state changes
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const isAdmin = user.email?.toLowerCase() === ADMIN_EMAIL;
+        state.user = {
+          name: user.displayName || "Achiever",
+          email: user.email,
+          uid: user.uid,
+          isAdmin
+        };
+
+        document.getElementById("auth-screen").classList.add("hidden");
+        document.getElementById("app-shell").classList.remove("hidden");
+        document.getElementById("user-display-name").textContent = state.user.name;
+        document.getElementById("user-email-label").textContent = state.user.email;
+
+        const adminBtn = document.getElementById("sidebar-admin-btn");
+        if (adminBtn) {
+          adminBtn.classList.toggle("hidden", !isAdmin);
+        }
+
+        if (typeof renderTasks === "function") renderTasks();
+        if (typeof renderWaterIndicators === "function") renderWaterIndicators();
+        if (typeof updateStatsUI === "function") updateStatsUI();
+        if (typeof saveState === "function") saveState();
+        if (typeof showToast === "function") {
+          showToast(isAdmin ? `Welcome back, Admin ${state.user.name}! 👑` : `Welcome, ${state.user.name}! 🚀`);
+        }
+      } else {
+        state.user = null;
+        document.getElementById("sidebar-admin-btn")?.classList.add("hidden");
+        document.getElementById("app-shell").classList.add("hidden");
+        document.getElementById("auth-screen").classList.remove("hidden");
+      }
+    });
+  </script>
 </body>
 </html>
