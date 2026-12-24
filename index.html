@@ -11,25 +11,23 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
         }
       }
-    }
+    };
   </script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen font-sans transition-colors duration-200">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold text-white bg-indigo-600 dark:bg-indigo-500 transition-all duration-300 transform scale-100 flex items-center gap-2"></div>
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold text-white bg-indigo-600 dark:bg-indigo-500 transition-all duration-300 flex items-center gap-2"></div>
 
   <!-- Auth Screen -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-indigo-50 via-slate-50 to-emerald-50 dark:from-slate-950 dark:via-indigo-950/20 dark:to-slate-950">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-8 max-w-md w-full text-center space-y-6 relative overflow-hidden">
-      <!-- Decorative radial gradient -->
       <div class="absolute -top-24 -left-24 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl"></div>
       <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl"></div>
-      
-      <!-- Brand Logo Emblem -->
+
       <div class="relative w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center shadow-lg">
         <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
@@ -38,7 +36,7 @@
       </div>
       <div>
         <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-500 bg-clip-text text-transparent dark:from-indigo-400 dark:to-emerald-400">PulseFlow</h1>
-        <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">Gamified Productivity, Wellness & AI Companion</p>
+        <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">Gamified Productivity, Wellness &amp; AI Companion</p>
       </div>
       <button id="google-signin-btn" class="w-full py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center gap-3 transition shadow-lg shadow-indigo-500/10 active:scale-[0.98]">
         <svg class="w-5 h-5" viewBox="0 0 24 24">
@@ -79,7 +77,7 @@
             📊 Dashboard
           </button>
           <button onclick="switchView('wellness')" id="nav-wellness" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
-            🌱 Wellness & Habits
+            🌱 Wellness &amp; Habits
           </button>
           <button onclick="switchView('ai')" id="nav-ai" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
             🤖 PulseAI Agent
@@ -110,9 +108,8 @@
           <span class="font-bold text-lg text-indigo-600 dark:text-indigo-400">PulseFlow</span>
         </div>
         <div class="hidden md:block font-bold text-lg text-slate-800 dark:text-white" id="header-title">Dashboard</div>
-        
+
         <div class="flex items-center gap-2">
-          <!-- Reward Shop trigger -->
           <button onclick="switchView('wellness')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-bold hover:scale-105 transition">
             ★ <span id="header-points">0</span> pts
           </button>
@@ -122,17 +119,16 @@
 
       <!-- Main Scrollable Views -->
       <main class="flex-1 p-4 sm:p-6 max-w-5xl w-full mx-auto space-y-6 overflow-y-auto pb-24 md:pb-8">
-        
+
         <!-- DASHBOARD VIEW -->
         <section id="view-dashboard" class="space-y-6">
-          <!-- Top Row: Welcome Card + Pomodoro Timer -->
           <div class="grid md:grid-cols-3 gap-5">
             <!-- Daily Progress Card -->
             <div class="md:col-span-2 bg-gradient-to-br from-indigo-600 to-indigo-700 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden">
               <div class="absolute right-0 top-0 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
-              <h2 class="text-xl font-extrabold tracking-tight">Welcome back, <span id="user-display-name">Achiever</span>!</h2>
+              <h2 class="text-xl font-extrabold tracking-tight">Welcome back, <span id="user-display-name">Friend</span>!</h2>
               <p class="text-indigo-100 text-xs mt-1">Keep flowing. Let's finish today's tasks and stay mindful.</p>
-              
+
               <div class="mt-6 space-y-2">
                 <div class="flex justify-between text-xs font-semibold">
                   <span>Today's Completion</span>
@@ -164,7 +160,7 @@
           <!-- Task Entry & Management -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
             <h2 class="font-bold text-base flex items-center gap-2">📝 Task Hub <span class="text-xs font-semibold text-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full">+10 XP</span></h2>
-            
+
             <form id="task-form" class="space-y-3">
               <div class="flex flex-col md:flex-row gap-2">
                 <input id="task-input" type="text" required placeholder="What do you want to finish today?" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -186,7 +182,6 @@
               </div>
             </form>
 
-            <!-- Tasks Filter & List -->
             <div class="pt-2">
               <div class="flex gap-1.5 overflow-x-auto pb-2">
                 <button onclick="filterTasks('all')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-300">All</button>
@@ -197,7 +192,7 @@
                 <button onclick="filterTasks('Life')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Life</button>
               </div>
               <ul id="task-list" class="space-y-2.5 mt-3">
-                <li class="text-slate-400 text-sm italic py-4 text-center">Loading your tasks...</li>
+                <li class="text-slate-400 text-sm italic py-4 text-center">No tasks here yet. Add one above!</li>
               </ul>
             </div>
           </div>
@@ -214,9 +209,7 @@
               </div>
               <div class="py-2 text-center">
                 <p class="text-3xl font-extrabold text-sky-600 dark:text-sky-400"><span id="water-count">0</span> / 8 <span class="text-sm font-medium text-slate-400">glasses</span></p>
-                <div class="flex justify-center gap-1.5 mt-3" id="water-glass-indicators">
-                  <!-- 8 dots/cups -->
-                </div>
+                <div class="flex justify-center gap-1.5 mt-3" id="water-glass-indicators"></div>
               </div>
               <button onclick="logWater()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shadow-md shadow-sky-500/10">Log Glass</button>
             </div>
@@ -250,7 +243,6 @@
             </div>
           </div>
 
-          <!-- Daily Habits & Reward Shop -->
           <div class="grid md:grid-cols-2 gap-5">
             <!-- Habits Checklist -->
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
@@ -320,8 +312,8 @@
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center text-lg shadow-sm">🤖</div>
                 <div>
-                  <h2 class="font-bold text-sm">PulseAI Companion</h2>
-                  <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">● Online — Ready to optimize your day</p>
+                  <h2 class="font-bold text-sm">PulseAI Buddy</h2>
+                  <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">● Online — Knows your tasks &amp; stats</p>
                 </div>
               </div>
               <button onclick="clearChat()" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-medium px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Clear</button>
@@ -329,15 +321,23 @@
 
             <div id="ai-chat-box" class="flex-1 p-4 overflow-y-auto space-y-3">
               <div class="flex gap-2.5 max-w-[85%]">
-                <div class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs shrink-0">🤖</div>
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center text-xs shrink-0 shadow-sm">🤖</div>
                 <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200">
-                  Hey there! I'm PulseAI. Ask me to break down a tough task, suggest a quick wellness reset, or give you a focus tip.
+                  Yo! I'm PulseAI, your personal buddy. Try typing <i>"add task study Python"</i>, <i>"log water"</i>, or tap a quick prompt below!
                 </div>
               </div>
             </div>
 
+            <div class="px-3 pt-2 pb-1 flex gap-1.5 overflow-x-auto bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+              <button type="button" onclick="sendQuickPrompt('What should I do next?')" class="px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 whitespace-nowrap hover:opacity-80">🎯 What's next?</button>
+              <button type="button" onclick="sendQuickPrompt('Log a glass of water')" class="px-3 py-1 rounded-full text-xs font-medium bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 whitespace-nowrap hover:opacity-80">💧 Log water</button>
+              <button type="button" onclick="sendQuickPrompt('How is my progress?')" class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 whitespace-nowrap hover:opacity-80">📊 My stats</button>
+              <button type="button" onclick="sendQuickPrompt('I feel tired')" class="px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 whitespace-nowrap hover:opacity-80">🥱 Low energy</button>
+              <button type="button" onclick="sendQuickPrompt('Hype me up')" class="px-3 py-1 rounded-full text-xs font-medium bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 whitespace-nowrap hover:opacity-80">🔥 Hype me up</button>
+            </div>
+
             <form id="ai-form" class="p-3 border-t border-slate-200 dark:border-slate-800 flex gap-2 bg-white dark:bg-slate-900">
-              <input id="ai-input" type="text" required placeholder="Ask PulseAI for advice or motivation..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="ai-input" type="text" required placeholder="Talk to PulseAI or say 'add task ...'" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition shadow-md shadow-indigo-500/10">Send</button>
             </form>
           </div>
@@ -390,8 +390,7 @@
 
   <!-- App Logic -->
   <script>
-    // State
-    let state = {
+    const state = {
       user: null,
       xp: 0,
       points: 0,
@@ -408,6 +407,41 @@
 
     const STORAGE_KEY = 'pulseflow_data_v1';
 
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          points: state.points,
+          level: state.level,
+          tasks: state.tasks,
+          water: state.water,
+          mood: state.mood,
+          sleep: state.sleep
+        }));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!saved) return;
+        state.xp = saved.xp || 0;
+        state.points = saved.points || 0;
+        state.level = saved.level || 1;
+        state.tasks = Array.isArray(saved.tasks) ? saved.tasks : [];
+        state.water = saved.water || 0;
+        state.mood = saved.mood || 'Not set';
+        state.sleep = saved.sleep || 0;
+        document.getElementById('water-count').textContent = state.water;
+        document.getElementById('current-mood').textContent = state.mood;
+        document.getElementById('sleep-hours').textContent = state.sleep;
+      } catch (e) {
+        console.warn('Could not load state:', e);
+      }
+    }
+
     const titles = {
       dashboard: 'Dashboard',
       wellness: 'Wellness & Habits',
@@ -415,36 +449,12 @@
       admin: 'Admin Portal'
     };
 
-    // Auth simulation (Replace with Firebase Auth if needed)
-    document.getElementById('google-signin-btn').addEventListener('click', () => {
-      state.user = { name: 'Achiever', email: 'user@pulseflow.app', isAdmin: false };
-      document.getElementById('auth-screen').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-      document.getElementById('user-display-name').textContent = state.user.name;
-      document.getElementById('user-email-label').textContent = state.user.email;
-      if (state.user.isAdmin) document.getElementById('sidebar-admin-btn').classList.remove('hidden');
-      renderTasks();
-      renderWaterIndicators();
-      updateStatsUI();
-      showToast('Welcome to PulseFlow! 🚀');
-    });
-
-    function signOut() {
-      state.user = null;
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('auth-screen').classList.remove('hidden');
-    }
-    document.getElementById('signout-btn').addEventListener('click', signOut);
-    document.getElementById('mobile-signout-btn').addEventListener('click', signOut);
-
-    // Theme Toggle
     document.getElementById('theme-toggle').addEventListener('click', () => {
       const html = document.documentElement;
       html.classList.toggle('dark');
       html.classList.toggle('light');
     });
 
-    // Toast
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
@@ -452,19 +462,18 @@
       setTimeout(() => toast.classList.add('hidden'), 2800);
     }
 
-    // View Switching
     function switchView(view) {
       ['dashboard', 'wellness', 'ai', 'admin'].forEach(v => {
-        document.getElementById(`view-${v}`).classList.add('hidden');
-        const navBtn = document.getElementById(`nav-${v}`);
+        document.getElementById('view-' + v).classList.add('hidden');
+        const navBtn = document.getElementById('nav-' + v);
         if (navBtn) {
           navBtn.classList.remove('bg-indigo-50', 'text-indigo-700', 'dark:bg-indigo-950/50', 'dark:text-indigo-300', 'font-semibold');
           navBtn.classList.add('text-slate-600', 'dark:text-slate-300', 'font-medium');
         }
       });
-      document.getElementById(`view-${view}`).classList.remove('hidden');
+      document.getElementById('view-' + view).classList.remove('hidden');
       document.getElementById('header-title').textContent = titles[view] || 'PulseFlow';
-      const activeNav = document.getElementById(`nav-${view}`);
+      const activeNav = document.getElementById('nav-' + view);
       if (activeNav) {
         activeNav.classList.add('bg-indigo-50', 'text-indigo-700', 'dark:bg-indigo-950/50', 'dark:text-indigo-300', 'font-semibold');
         activeNav.classList.remove('text-slate-600', 'dark:text-slate-300', 'font-medium');
@@ -475,26 +484,26 @@
       }
     }
 
-    // XP & Leveling
     function addXP(amount, reason = '') {
       state.xp += amount;
       state.points += amount;
       const newLevel = Math.floor(state.xp / 100) + 1;
       if (newLevel > state.level) {
         state.level = newLevel;
-        showToast(`🎉 Level Up! You are now LVL ${state.level}!`);
+        showToast('🎉 Level Up! You are now LVL ' + state.level + '!');
       } else if (reason) {
-        showToast(`+${amount} XP: ${reason}`);
+        showToast('+' + amount + ' XP: ' + reason);
       }
       updateStatsUI();
+      saveState();
     }
 
     function updateStatsUI() {
       const xpInLevel = state.xp % 100;
       const rank = state.level < 3 ? 'Novice' : state.level < 6 ? 'Focused' : 'Master';
-      document.getElementById('user-level-badge').textContent = `LVL ${state.level} ${rank}`;
-      document.getElementById('user-xp-ratio').textContent = `${xpInLevel} / 100 XP`;
-      document.getElementById('xp-bar').style.width = `${xpInLevel}%`;
+      document.getElementById('user-level-badge').textContent = 'LVL ' + state.level + ' ' + rank;
+      document.getElementById('user-xp-ratio').textContent = xpInLevel + ' / 100 XP';
+      document.getElementById('xp-bar').style.width = xpInLevel + '%';
       document.getElementById('header-points').textContent = state.points;
       const shopPts = document.getElementById('shop-points');
       if (shopPts) shopPts.textContent = state.points;
@@ -502,34 +511,27 @@
       const total = state.tasks.length;
       const done = state.tasks.filter(t => t.done).length;
       const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-      document.getElementById('daily-completion-pct').textContent = `${pct}%`;
-      document.getElementById('daily-progress-bar').style.width = `${pct}%`;
-      document.getElementById('daily-completion-stats').textContent = `${done} of ${total} tasks completed`;
+      document.getElementById('daily-completion-pct').textContent = pct + '%';
+      document.getElementById('daily-progress-bar').style.width = pct + '%';
+      document.getElementById('daily-completion-stats').textContent = done + ' of ' + total + ' tasks completed';
     }
 
-    // Audio Chime (Web Audio API)
     function playCompletionChime() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
-
-        // Warm ascending two-note bell (E5 -> G#5)
         const notes = [659.25, 830.61];
         notes.forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now + i * 0.22);
-
           gain.gain.setValueAtTime(0.001, now + i * 0.22);
           gain.gain.exponentialRampToValueAtTime(0.25, now + i * 0.22 + 0.03);
           gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.22 + 0.9);
-
           osc.connect(gain);
           gain.connect(ctx.destination);
-
           osc.start(now + i * 0.22);
           osc.stop(now + i * 0.22 + 0.95);
         });
@@ -538,11 +540,10 @@
       }
     }
 
-    // Pomodoro Timer
     function updateTimerDisplay() {
       const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
       const s = String(state.timerSeconds % 60).padStart(2, '0');
-      document.getElementById('timer-display').textContent = `${m}:${s}`;
+      document.getElementById('timer-display').textContent = m + ':' + s;
     }
 
     function toggleTimer() {
@@ -583,7 +584,6 @@
       document.getElementById('timer-status').textContent = 'Focus Session';
     }
 
-    // Tasks
     document.getElementById('task-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('task-input');
@@ -592,13 +592,14 @@
       state.tasks.unshift({
         id: Date.now(),
         title: input.value.trim(),
-        category,
-        priority,
+        category: category,
+        priority: priority,
         done: false
       });
       input.value = '';
       renderTasks();
       updateStatsUI();
+      saveState();
       showToast('Task added!');
     });
 
@@ -609,12 +610,14 @@
       if (task.done) addXP(10, 'Task completed');
       renderTasks();
       updateStatsUI();
+      saveState();
     }
 
     function deleteTask(id) {
       state.tasks = state.tasks.filter(t => t.id !== id);
       renderTasks();
       updateStatsUI();
+      saveState();
     }
 
     function filterTasks(cat) {
@@ -629,7 +632,7 @@
         : state.tasks.filter(t => t.category === state.currentFilter);
 
       if (filtered.length === 0) {
-        list.innerHTML = `<li class="text-slate-400 text-sm italic py-4 text-center">No tasks here yet. Add one above!</li>`;
+        list.innerHTML = '<li class="text-slate-400 text-sm italic py-4 text-center">No tasks here yet. Add one above!</li>';
         return;
       }
 
@@ -639,30 +642,29 @@
         Low: 'bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-300'
       };
 
-      list.innerHTML = filtered.map(t => `
-        <li class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-          <div class="flex items-center gap-3 min-w-0 flex-1">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer shrink-0" />
-            <div class="min-w-0">
-              <p class="text-sm font-medium truncate ${t.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${t.title}</p>
-              <div class="flex gap-1.5 mt-1">
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold">${t.category}</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${prioColors[t.priority] || ''}">${t.priority}</span>
-              </div>
-            </div>
-          </div>
-          <button onclick="deleteTask(${t.id})" class="text-slate-400 hover:text-rose-500 text-xs font-bold px-2 py-1 rounded-lg transition">✕</button>
-        </li>
-      `).join('');
+      list.innerHTML = filtered.map(t =>
+        '<li class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">' +
+          '<div class="flex items-center gap-3 min-w-0 flex-1">' +
+            '<input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleTask(' + t.id + ')" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer shrink-0" />' +
+            '<div class="min-w-0">' +
+              '<p class="text-sm font-medium truncate ' + (t.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100') + '">' + t.title + '</p>' +
+              '<div class="flex gap-1.5 mt-1">' +
+                '<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold">' + t.category + '</span>' +
+                '<span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ' + (prioColors[t.priority] || '') + '">' + t.priority + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<button onclick="deleteTask(' + t.id + ')" class="text-slate-400 hover:text-rose-500 text-xs font-bold px-2 py-1 rounded-lg transition">✕</button>' +
+        '</li>'
+      ).join('');
     }
 
-    // Wellness: Water, Mood, Sleep, Habits, Rewards
     function renderWaterIndicators() {
       const container = document.getElementById('water-glass-indicators');
       if (!container) return;
-      container.innerHTML = Array.from({ length: 8 }, (_, i) => `
-        <span class="w-4 h-4 rounded-full transition ${i < state.water ? 'bg-sky-500' : 'bg-slate-200 dark:bg-slate-700'}"></span>
-      `).join('');
+      container.innerHTML = Array.from({ length: 8 }, (_, i) =>
+        '<span class="w-4 h-4 rounded-full transition ' + (i < state.water ? 'bg-sky-500' : 'bg-slate-200 dark:bg-slate-700') + '"></span>'
+      ).join('');
     }
 
     function logWater() {
@@ -679,7 +681,8 @@
     function setMood(mood) {
       state.mood = mood;
       document.getElementById('current-mood').textContent = mood;
-      showToast(`Mood updated to ${mood}`);
+      saveState();
+      showToast('Mood updated to ' + mood);
     }
 
     function logSleep() {
@@ -696,7 +699,7 @@
 
     function toggleHabit(checkbox, name) {
       if (checkbox.checked) {
-        addXP(15, `Completed: ${name}`);
+        addXP(15, 'Completed: ' + name);
       }
     }
 
@@ -704,59 +707,147 @@
       if (state.points >= cost) {
         state.points -= cost;
         updateStatsUI();
-        showToast(`🎁 Redeemed: ${name}! Enjoy.`);
+        saveState();
+        showToast('🎁 Redeemed: ' + name + '! Enjoy.');
       } else {
-        showToast(`Need ${cost - state.points} more pts for ${name}.`);
+        showToast('Need ' + (cost - state.points) + ' more pts for ' + name + '.');
       }
     }
 
-    // PulseAI Chat
+    function sendQuickPrompt(text) {
+      const input = document.getElementById('ai-input');
+      input.value = text;
+      document.getElementById('ai-form').dispatchEvent(new Event('submit'));
+    }
+
+    function appendMessage(role, html) {
+      const box = document.getElementById('ai-chat-box');
+      if (role === 'user') {
+        box.innerHTML +=
+          '<div class="flex justify-end">' +
+            '<div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-sm max-w-[85%] shadow-sm">' + html + '</div>' +
+          '</div>';
+      } else {
+        box.innerHTML +=
+          '<div class="flex gap-2.5 max-w-[85%]">' +
+            '<div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center text-xs shrink-0 shadow-sm">🤖</div>' +
+            '<div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 leading-relaxed">' + html + '</div>' +
+          '</div>';
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
     document.getElementById('ai-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('ai-input');
       const text = input.value.trim();
       if (!text) return;
 
-      const box = document.getElementById('ai-chat-box');
-      box.innerHTML += `
-        <div class="flex justify-end">
-          <div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-sm max-w-[85%]">${text}</div>
-        </div>
-      `;
+      appendMessage('user', text);
       input.value = '';
+
+      const box = document.getElementById('ai-chat-box');
+      const typingId = 'typing-' + Date.now();
+      box.innerHTML +=
+        '<div id="' + typingId + '" class="flex gap-2.5 max-w-[85%]">' +
+          '<div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center text-xs shrink-0">🤖</div>' +
+          '<div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-3 flex items-center gap-1">' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce"></span>' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay:0.15s"></span>' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" style="animation-delay:0.3s"></span>' +
+          '</div>' +
+        '</div>';
       box.scrollTop = box.scrollHeight;
 
       setTimeout(() => {
-        const reply = generateAIReply(text);
-        box.innerHTML += `
-          <div class="flex gap-2.5 max-w-[85%]">
-            <div class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs shrink-0">🤖</div>
-            <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200">${reply}</div>
-          </div>
-        `;
-        box.scrollTop = box.scrollHeight;
-      }, 450);
+        const el = document.getElementById(typingId);
+        if (el) el.remove();
+        appendMessage('ai', generateAIReply(text));
+      }, 650);
     });
 
     function generateAIReply(msg) {
       const m = msg.toLowerCase();
-      if (m.includes('tired') || m.includes('sleep')) return 'Try taking a 5-minute walk away from your screen, drink a glass of water, and consider a short power nap if you got less than 7 hours of sleep.';
-      if (m.includes('focus') || m.includes('procrastinat')) return 'Start the 25-minute Focus Timer on your dashboard and commit to just the first 2 minutes of your highest-priority task. Momentum will do the rest!';
-      if (m.includes('task') || m.includes('plan')) return 'Break your biggest task into one tiny first step and add it to the Task Hub as a High priority item for +10 XP.';
-      return `Great point! Stay consistent—you currently have ${state.xp} XP and ${state.tasks.filter(t => !t.done).length} pending tasks. Let's knock out the next one together.`;
+      const name = (state.user && state.user.name) ? state.user.name : 'bro';
+      const pending = state.tasks.filter(t => !t.done);
+      const doneCount = state.tasks.filter(t => t.done).length;
+      const nextTask = pending[0] ? pending[0].title : null;
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+      if (m.startsWith('add task ') || m.startsWith('remind me to ')) {
+        const title = msg.replace(/^(add task|remind me to)\s+/i, '').trim();
+        if (title) {
+          state.tasks.unshift({ id: Date.now(), title: title, category: 'Life', priority: 'Medium', done: false });
+          renderTasks();
+          updateStatsUI();
+          saveState();
+          return 'Done, ' + name + '! I added <b>"' + title + '"</b> to your Task Hub. Check it off for +10 XP!';
+        }
+      }
+
+      if (m.includes('log water') || m.includes('log a glass') || m.includes('drank water')) {
+        if (state.water < 8) {
+          logWater();
+          return 'Nice one! Logged a glass for you (' + state.water + '/8 today) and dropped +5 XP. Keep hydrating! 💧';
+        }
+        return 'You already crushed all 8/8 glasses today! Legend. 💧';
+      }
+
+      if (/^(hi|hey|hello|yo|sup|bro|good morning|good evening)/.test(m)) {
+        return pick([
+          'Yo ' + name + '! Good to see you. You are at <b>LVL ' + state.level + '</b> with <b>' + pending.length + '</b> task(s) left. What is the game plan?',
+          'Hey! Mood is currently <b>' + state.mood + '</b> and water is at <b>' + state.water + '/8</b>. Ready to knock out a win together?',
+          'Sup ' + name + '! Tell me what is on your mind—or type <i>"add task [something]"</i> and I will drop it straight into your list.'
+        ]);
+      }
+
+      if (m.includes('hype') || m.includes('motivat') || m.includes('bored') || m.includes('give up')) {
+        return pick([
+          'You have already knocked out <b>' + doneCount + ' task(s)</b> and stacked <b>' + state.xp + ' XP</b>. Just one clean win today. Let us go! 🔥',
+          'Discipline beats motivation every single day. Hit Start on the 25-min Focus Timer and lock in—I am right here with you.'
+        ]);
+      }
+
+      if (m.includes('tired') || m.includes('sleep') || m.includes('exhausted') || m.includes('low energy')) {
+        const sleepNote = (state.sleep > 0 && state.sleep < 7)
+          ? 'You only logged <b>' + state.sleep + 'h</b> of sleep, so no wonder you are running low.'
+          : 'Sounds like your battery needs a quick recharge.';
+        return sleepNote + ' Drink a glass of water, stretch for 2 minutes, and take a short breather away from the screen.';
+      }
+
+      if (m.includes('focus') || m.includes('procrastinat') || m.includes('lazy') || m.includes('distract')) {
+        const target = nextTask ? 'Pick <b>"' + nextTask + '"</b>' : 'Add one tiny task';
+        return target + ', flip your phone face-down, and start the Focus Timer for just 2 minutes. Momentum will do the rest!';
+      }
+
+      if (m.includes('next') || m.includes('task') || m.includes('plan') || m.includes('what should i do')) {
+        if (nextTask) {
+          return 'You have <b>' + pending.length + '</b> pending task(s). Start with <b>"' + nextTask + '"</b> (+10 XP).';
+        }
+        return 'Your Task Hub is completely clear! Relax, hit the Wellness tab, or add a new goal.';
+      }
+
+      if (m.includes('stat') || m.includes('progress') || m.includes('xp') || m.includes('level') || m.includes('score')) {
+        const toNext = 100 - (state.xp % 100);
+        return 'Here is your snapshot, ' + name + ':<br>• <b>Level:</b> LVL ' + state.level + ' (' + toNext + ' XP to next)<br>• <b>Points:</b> ' + state.points + ' pts<br>• <b>Tasks done:</b> ' + doneCount + ' / ' + state.tasks.length + '<br>• <b>Water:</b> ' + state.water + '/8 glasses<br>• <b>Mood:</b> ' + state.mood;
+      }
+
+      return 'I got you, ' + name + '. Wanna tackle <b>' + (nextTask || 'a new task') + '</b>, check your stats, or type <i>"add task ..."</i>?';
     }
 
     function clearChat() {
-      document.getElementById('ai-chat-box').innerHTML = `
-        <div class="flex gap-2.5 max-w-[85%]">
-          <div class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs shrink-0">🤖</div>
-          <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200">
-            Chat cleared. How can I help you stay in flow today?
-          </div>
-        </div>
-      `;
+      document.getElementById('ai-chat-box').innerHTML =
+        '<div class="flex gap-2.5 max-w-[85%]">' +
+          '<div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center text-xs shrink-0">🤖</div>' +
+          '<div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200">' +
+            'Fresh slate! What are we getting done today?' +
+          '</div>' +
+        '</div>';
     }
+
+    loadState();
   </script>
+
   <!-- Firebase Auth (Google Sign-In) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -768,9 +859,7 @@
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    // Replace these values with your Firebase Console > Project Settings > Your apps > Web config
     const firebaseConfig = {
-      const firebaseConfig = {
       apiKey: "AIzaSyCw3bCciM9_yhrrdmZfflgNaY-jsDA822s",
       authDomain: "pulseflow-fa1fa.firebaseapp.com",
       projectId: "pulseflow-fa1fa",
@@ -779,65 +868,50 @@
       appId: "1:466244394054:web:e8989bb5253bac38703e47",
       measurementId: "G-MDZTJQSLQH"
     };
-    };
 
     const ADMIN_EMAIL = "sanjithpranav2008@gmail.com";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
-    // Always show the Google account chooser popup
     provider.setCustomParameters({ prompt: "select_account" });
 
-    // Remove the old placeholder listeners by cloning the buttons
-    function resetButton(id) {
-      const oldBtn = document.getElementById(id);
-      if (!oldBtn) return null;
-      const newBtn = oldBtn.cloneNode(true);
-      oldBtn.parentNode.replaceChild(newBtn, oldBtn);
-      return newBtn;
-    }
-
-    const googleBtn = resetButton("google-signin-btn");
-    const desktopSignOut = resetButton("signout-btn");
-    const mobileSignOut = resetButton("mobile-signout-btn");
-
-    // Trigger real Google Sign-In popup
+    const googleBtn = document.getElementById("google-signin-btn");
     if (googleBtn) {
       googleBtn.addEventListener("click", async () => {
         try {
           await signInWithPopup(auth, provider);
         } catch (err) {
           console.error("Google Sign-In error:", err);
-          if (typeof showToast === "function") {
-            showToast("Sign-in failed: " + err.code);
-          }
+          showToast("Sign-in failed: " + err.code);
         }
       });
     }
 
-    // Real Firebase Sign-Out
     async function handleSignOut() {
       await firebaseSignOut(auth);
       state.user = null;
-      document.getElementById("sidebar-admin-btn")?.classList.add("hidden");
+      const adminBtn = document.getElementById("sidebar-admin-btn");
+      if (adminBtn) adminBtn.classList.add("hidden");
       document.getElementById("app-shell").classList.add("hidden");
       document.getElementById("auth-screen").classList.remove("hidden");
-      if (typeof saveState === "function") saveState();
-      if (typeof showToast === "function") showToast("Signed out cleanly.");
+      showToast("Signed out cleanly.");
     }
-    desktopSignOut?.addEventListener("click", handleSignOut);
-    mobileSignOut?.addEventListener("click", handleSignOut);
 
-    // Sync UI automatically whenever auth state changes
+    const desktopSignOut = document.getElementById("signout-btn");
+    if (desktopSignOut) desktopSignOut.addEventListener("click", handleSignOut);
+
+    const mobileSignOut = document.getElementById("mobile-signout-btn");
+    if (mobileSignOut) mobileSignOut.addEventListener("click", handleSignOut);
+
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        const isAdmin = user.email?.toLowerCase() === ADMIN_EMAIL;
+        const isAdmin = user.email && user.email.toLowerCase() === ADMIN_EMAIL;
         state.user = {
-          name: user.displayName || "Achiever",
+          name: user.displayName || "Friend",
           email: user.email,
           uid: user.uid,
-          isAdmin
+          isAdmin: isAdmin
         };
 
         document.getElementById("auth-screen").classList.add("hidden");
@@ -847,19 +921,21 @@
 
         const adminBtn = document.getElementById("sidebar-admin-btn");
         if (adminBtn) {
-          adminBtn.classList.toggle("hidden", !isAdmin);
+          if (isAdmin) {
+            adminBtn.classList.remove("hidden");
+          } else {
+            adminBtn.classList.add("hidden");
+          }
         }
 
-        if (typeof renderTasks === "function") renderTasks();
-        if (typeof renderWaterIndicators === "function") renderWaterIndicators();
-        if (typeof updateStatsUI === "function") updateStatsUI();
-        if (typeof saveState === "function") saveState();
-        if (typeof showToast === "function") {
-          showToast(isAdmin ? `Welcome back, Admin ${state.user.name}! 👑` : `Welcome, ${state.user.name}! 🚀`);
-        }
+        renderTasks();
+        renderWaterIndicators();
+        updateStatsUI();
+        showToast(isAdmin ? "Welcome back, Admin " + state.user.name + "! 👑" : "Welcome, " + state.user.name + "! 🚀");
       } else {
         state.user = null;
-        document.getElementById("sidebar-admin-btn")?.classList.add("hidden");
+        const adminBtn = document.getElementById("sidebar-admin-btn");
+        if (adminBtn) adminBtn.classList.add("hidden");
         document.getElementById("app-shell").classList.add("hidden");
         document.getElementById("auth-screen").classList.remove("hidden");
       }
