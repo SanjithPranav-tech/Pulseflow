@@ -1,168 +1,341 @@
-<!-- ... existing code ... -->
-      <!-- Account Controls -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseFlow — Productivity & Wellness Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-indigo-600 transition-all"></div>
+
+  <!-- Auth Screen -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-xl p-8 max-w-md w-full text-center space-y-6">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold text-2xl shadow-md">P</div>
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">PulseFlow</h1>
+        <p class="text-slate-500 text-sm mt-1">Gamified productivity & wellness hub</p>
+      </div>
+      <button id="google-signin-btn" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm flex items-center justify-center gap-3 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/>
+        </svg>
+        Sign in with Google
+      </button>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="hidden min-h-screen flex">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-between p-4 shrink-0">
+      <div class="space-y-6">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">P</div>
+          <span class="font-bold text-lg">PulseFlow</span>
+        </div>
+        <nav class="space-y-1">
+          <button onclick="switchView('dashboard')" id="nav-dashboard" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold bg-indigo-50 text-indigo-700">Dashboard</button>
+          <button onclick="switchView('wellness')" id="nav-wellness" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Wellness</button>
+          <button onclick="switchView('admin')" id="sidebar-admin-btn" class="hidden w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100">Admin Portal</button>
+        </nav>
+      </div>
       <div class="p-3 border-t border-slate-100 space-y-2">
-        <button id="signout-btn" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition-colors flex items-center justify-center gap-1.5">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-          </svg>
-          <span class="nav-label">Sign Out</span>
+        <p id="user-email-label" class="text-xs text-slate-500 truncate px-1"></p>
+        <button id="signout-btn" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center justify-center gap-2 transition">
+          Sign Out
         </button>
       </div>
     </aside>
-<!-- ... existing code ... -->
-        <!-- Right Header Controls: Daily Points + Mobile Sign Out -->
-        <div class="flex items-center gap-2 shrink-0">
-          <div id="points-pill" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 font-bold text-sm shadow-sm transition-transform">
-            <span class="text-amber-500">★</span>
-            <span id="header-points">0</span>
-            <span class="hidden sm:inline text-xs font-semibold text-amber-600/90">pts</span>
-          </div>
 
-          <button id="mobile-signout-btn" title="Sign Out" class="md:hidden p-1.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-100">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-            </svg>
-          </button>
+    <!-- Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2 md:hidden font-bold text-indigo-600">PulseFlow</div>
+        <div class="hidden md:block font-semibold text-slate-800" id="header-title">Dashboard</div>
+        <div class="flex items-center gap-2">
+          <div id="points-pill" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-semibold">
+            <span>★</span>
+            <span id="header-points">0</span>
+            <span>pts</span>
+          </div>
+          <button id="mobile-signout-btn" class="md:hidden px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold">Sign Out</button>
         </div>
       </header>
-<!-- ... existing code ... -->
- <script type="module"></script>
-    // Environment globals provided by host
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pulseflow-default';
-    const firebaseConfig = {
-  apiKey: "AIzaSyCw3bCciM9_yhrrdmZfflgNaY-jsDA822s",
-  authDomain: "pulseflow-fa1fa.firebaseapp.com",
-  projectId: "pulseflow-fa1fa",
-  storageBucket: "pulseflow-fa1fa.firebasestorage.app",
-  messagingSenderId: "466244394054",
-  appId: "1:466244394054:web:e0989bb5253bac38783e47",
-  measurementId: "G-MDZTJQSLQH"
-};
 
-    /**
-     * OWNER-ONLY ADMIN CONFIGURATION
-     * ------------------------------------------------------------------------
-     * IMPORTANT: Before publishing, replace "your-email@example.com" below
-     * with your actual email address. Only a non-anonymous user signed in
-     * with this exact email (case-insensitive) will see or access the Admin Panel.
-     *
-     * RECOMMENDED FIRESTORE SECURITY RULES (enforce on the backend too):
-     *   match /artifacts/{appId}/public/data/admin_gifts/{docId} {
-     *     allow read, write: if request.auth != null
-     *       && request.auth.token.email == "your-email@example.com";
-     *   }
-     *   match /artifacts/{appId}/public/data/login_logs/{docId} {
-     *     allow create: if request.auth != null;
-     *     allow read: if request.auth != null
-     *       && request.auth.token.email == "your-email@example.com";
-     *   }
-     * ------------------------------------------------------------------------
-     */
+      <!-- Views -->
+      <main class="p-4 sm:p-6 max-w-5xl w-full mx-auto space-y-6 pb-20 md:pb-6">
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="space-y-6">
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+            <h2 class="font-bold text-base mb-3">Quick Add Task (+10 pts)</h2>
+            <form id="task-form" class="flex gap-2">
+              <input id="task-input" type="text" required placeholder="What do you want to finish today?" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Add</button>
+            </form>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <h2 class="font-bold text-base">Your Tasks</h2>
+            <ul id="task-list" class="space-y-2 text-sm"></ul>
+          </div>
+        </section>
+
+        <!-- Wellness View -->
+        <section id="view-wellness" class="hidden space-y-6">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 class="font-bold text-base">Water Intake</h3>
+              <p class="text-3xl font-bold text-sky-600"><span id="water-count">0</span> / 8 glasses</p>
+              <button onclick="logWater()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">+1 Glass (+5 pts)</button>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 class="font-bold text-base">Daily Mood</h3>
+              <div class="flex gap-2">
+                <button onclick="setMood('Energized')" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">Energized</button>
+                <button onclick="setMood('Focused')" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold">Focused</button>
+                <button onclick="setMood('Tired')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Tired</button>
+              </div>
+              <p class="text-xs text-slate-500">Current: <span id="current-mood" class="font-semibold text-slate-800">Not set</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin Portal View -->
+        <section id="view-admin" class="hidden space-y-6">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+            <h2 class="font-bold text-amber-900">Owner Admin Portal</h2>
+            <p class="text-xs text-amber-700 mt-1">Only visible to sanjithpranav2008@gmail.com</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <h3 class="font-bold text-base">Recent Users</h3>
+            <div id="admin-users-list" class="text-sm text-slate-600 space-y-2">Loading...</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <h3 class="font-bold text-base">Login Logs</h3>
+            <div id="admin-logs-list" class="text-sm text-slate-600 space-y-2">Loading...</div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Mobile Bottom Nav -->
+      <nav id="mobile-nav" class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around py-2.5 px-2 z-40">
+        <button onclick="switchView('dashboard')" class="text-xs font-semibold text-indigo-600">Dashboard</button>
+        <button onclick="switchView('wellness')" class="text-xs font-semibold text-slate-600">Wellness</button>
+        <button onclick="switchView('admin')" id="mobile-admin-btn" class="hidden text-xs font-semibold text-amber-600">Admin</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Firebase & App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, getDoc, onSnapshot, query, orderBy, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pulseflow-default';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCw3bCciM9_yhrrdmZfflgNaY-jsDA822s",
+      authDomain: "pulseflow-fa1fa.firebaseapp.com",
+      projectId: "pulseflow-fa1fa",
+      storageBucket: "pulseflow-fa1fa.firebasestorage.app",
+      messagingSenderId: "466244394054",
+      appId: "1:466244394054:web:e0989bb5253bac38783e47",
+      measurementId: "G-MDZTJQSLQH"
+    };
+
     const ADMIN_EMAIL = "sanjithpranav2008@gmail.com";
 
     function isOwnerAdmin(user) {
-      return Boolean(
-        user &&
-        !user.isAnonymous &&
-        user.email &&
-        user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
-      );
+      return Boolean(user && !user.isAnonymous && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
     }
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-<!-- ... existing code ... -->
-    // ---------- Auth State Observer & Firestore Sync ----------
-    onAuthStateChanged(auth, async (user) => {
-      unsubscribers.forEach(u => u());
-      unsubscribers = [];
-      state.user = user;
+    const provider = new GoogleAuthProvider();
 
-      if (!user) {
-        state.role = 'user';
-        document.getElementById('sidebar-admin-btn').classList.add('hidden');
-        document.getElementById('mobile-admin-btn').classList.add('hidden');
-        document.getElementById('mobile-admin-btn').classList.remove('flex');
-        document.getElementById('auth-screen').classList.remove('hidden');
-        document.getElementById('app-shell').classList.add('hidden');
-        document.getElementById('mobile-nav').classList.add('hidden');
-        document.getElementById('mobile-nav').classList.remove('flex');
-        return;
-      }
+    let state = {
+      user: null,
+      points: 0,
+      water: 0,
+      currentView: 'dashboard',
+      unsubs: []
+    };
 
-      // Check owner-only admin status
-      const isAdmin = isOwnerAdmin(user);
-      state.role = isAdmin ? 'admin' : 'user';
-      document.getElementById('sidebar-admin-btn').classList.toggle('hidden', !isAdmin);
-      document.getElementById('mobile-admin-btn').classList.toggle('hidden', !isAdmin);
-      document.getElementById('mobile-admin-btn').classList.toggle('flex', isAdmin);
-      if (!isAdmin && state.currentView === 'admin') {
-        window.switchView('dashboard');
-      }
+    function showToast(msg, color = 'indigo') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-${color}-600`;
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
 
-      // Show App Shell
-      document.getElementById('auth-screen').classList.add('hidden');
-<!-- ... existing code ... -->
-      // 3. Subscribe to Live Public Analytics (strictly for the owner admin)
-      if (isAdmin) {
-        const unsubUsers = onSnapshot(
-          collection(db, 'artifacts', appId, 'public', 'data', 'users'),
-          (snap) => {
-            state.adminUsers = snap.docs.map(d => d.data());
-            state.adminUsers.sort((a, b) => (b.lastLogin || '').localeCompare(a.lastLogin || ''));
-            renderAdminPortal();
-          },
-          (err) => console.error('Users analytics error:', err)
-        );
-        unsubscribers.push(unsubUsers);
-
-        const unsubLogs = onSnapshot(
-          collection(db, 'artifacts', appId, 'public', 'data', 'login_logs'),
-          (snap) => {
-            state.adminLogs = snap.docs.map(d => d.data());
-            state.adminLogs.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
-            renderAdminPortal();
-          },
-          (err) => console.error('Login logs error:', err)
-        );
-        unsubscribers.push(unsubLogs);
-
-        const unsubGifts = onSnapshot(
-          collection(db, 'artifacts', appId, 'public', 'data', 'admin_gifts'),
-          (snap) => {
-            state.adminGifts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            state.adminGifts.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
-            renderAdminPortal();
-          },
-          (err) => console.error('Gifts snapshot error:', err)
-        );
-        unsubscribers.push(unsubGifts);
-      }
-    });
-<!-- ... existing code ... -->
-    // ---------- Navigation ----------
-    window.switchView = function(viewId) {
+    window.switchView = function (viewId) {
       if (viewId === 'admin' && !isOwnerAdmin(state.user)) {
-        showToast('Access denied: Admin Portal is restricted to the owner.', 'indigo');
-        if (state.currentView !== 'dashboard') {
-          window.switchView('dashboard');
-        }
+        showToast('Access denied: Admin Portal is restricted to the owner.', 'rose');
         return;
       }
       state.currentView = viewId;
-<!-- ... existing code ... -->
-    document.getElementById('toggle-sidebar-btn').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.toggle('sidebar-collapsed');
+      ['dashboard', 'wellness', 'admin'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewId);
+      });
+      document.getElementById('header-title').textContent =
+        viewId === 'dashboard' ? 'Dashboard' : viewId === 'wellness' ? 'Wellness' : 'Admin Portal';
+    };
+
+    document.getElementById('google-signin-btn').addEventListener('click', async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.error(err);
+        showToast('Sign-in failed: ' + err.message, 'rose');
+      }
     });
 
-    // ---------- Interactive Search / Quick Task Bar ----------
-<!-- ... existing code ... -->
-    document.getElementById('admin-gift-form').addEventListener('submit', async (e) => {
+    const handleSignOut = () => signOut(auth);
+    document.getElementById('signout-btn').addEventListener('click', handleSignOut);
+    document.getElementById('mobile-signout-btn').addEventListener('click', handleSignOut);
+
+    // Tasks
+    document.getElementById('task-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!isOwnerAdmin(state.user)) {
-        showToast('Access denied: Only the owner can assign gifts.', 'indigo');
+      if (!state.user) return;
+      const input = document.getElementById('task-input');
+      const title = input.value.trim();
+      if (!title) return;
+      input.value = '';
+      await addDoc(collection(db, 'artifacts', appId, 'users', state.user.uid, 'tasks'), {
+        title,
+        done: false,
+        createdAt: new Date().toISOString()
+      });
+      showToast('Task added!');
+    });
+
+    window.toggleTask = async function (id, done) {
+      if (!state.user) return;
+      await updateDoc(doc(db, 'artifacts', appId, 'users', state.user.uid, 'tasks', id), { done: !done });
+      if (!done) {
+        state.points += 10;
+        document.getElementById('header-points').textContent = state.points;
+        await setDoc(doc(db, 'artifacts', appId, 'users', state.user.uid), { points: state.points }, { merge: true });
+        showToast('+10 pts earned!');
+      }
+    };
+
+    window.deleteTask = async function (id) {
+      if (!state.user) return;
+      await deleteDoc(doc(db, 'artifacts', appId, 'users', state.user.uid, 'tasks', id));
+    };
+
+    window.logWater = async function () {
+      if (!state.user) return;
+      state.water = Math.min(8, state.water + 1);
+      state.points += 5;
+      document.getElementById('water-count').textContent = state.water;
+      document.getElementById('header-points').textContent = state.points;
+      await setDoc(doc(db, 'artifacts', appId, 'users', state.user.uid), { water: state.water, points: state.points }, { merge: true });
+      showToast('Hydration logged (+5 pts)');
+    };
+
+    window.setMood = async function (mood) {
+      if (!state.user) return;
+      document.getElementById('current-mood').textContent = mood;
+      await setDoc(doc(db, 'artifacts', appId, 'users', state.user.uid), { mood }, { merge: true });
+      showToast(`Mood set to ${mood}`);
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      state.unsubs.forEach(u => u());
+      state.unsubs = [];
+      state.user = user;
+
+      if (!user) {
+        document.getElementById('auth-screen').classList.remove('hidden');
+        document.getElementById('app-shell').classList.add('hidden');
         return;
       }
-      const user = document.getElementById('gift-user').value;
-<!-- ... existing code ... -->
+
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('user-email-label').textContent = user.email || 'Signed in';
+
+      const isAdmin = isOwnerAdmin(user);
+      document.getElementById('sidebar-admin-btn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('mobile-admin-btn').classList.toggle('hidden', !isAdmin);
+
+      // Record login
+      const now = new Date().toISOString();
+      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', user.uid), {
+        email: user.email,
+        displayName: user.displayName || '',
+        lastLogin: now
+      }, { merge: true }).catch(() => {});
+
+      await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'login_logs'), {
+        email: user.email,
+        timestamp: now
+      }).catch(() => {});
+
+      // Load user stats
+      const userSnap = await getDoc(doc(db, 'artifacts', appId, 'users', user.uid)).catch(() => null);
+      if (userSnap && userSnap.exists()) {
+        const d = userSnap.data();
+        state.points = d.points || 0;
+        state.water = d.water || 0;
+        document.getElementById('header-points').textContent = state.points;
+        document.getElementById('water-count').textContent = state.water;
+        if (d.mood) document.getElementById('current-mood').textContent = d.mood;
+      }
+
+      // Listen to tasks
+      const unsubTasks = onSnapshot(collection(db, 'artifacts', appId, 'users', user.uid, 'tasks'), (snap) => {
+        const list = document.getElementById('task-list');
+        if (snap.empty) {
+          list.innerHTML = `<li class="text-slate-400 text-sm">No tasks yet. Add one above!</li>`;
+          return;
+        }
+        list.innerHTML = snap.docs.map(d => {
+          const t = d.data();
+          return `
+            <li class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50">
+              <button onclick="toggleTask('${d.id}', ${Boolean(t.done)})" class="flex-1 text-left ${t.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">
+                ${t.title}
+              </button>
+              <button onclick="deleteTask('${d.id}')" class="text-xs text-rose-500 hover:text-rose-700 font-semibold">Delete</button>
+            </li>`;
+        }).join('');
+      });
+      state.unsubs.push(unsubTasks);
+
+      // Admin listeners
+      if (isAdmin) {
+        const unsubUsers = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'users'), (snap) => {
+          const el = document.getElementById('admin-users-list');
+          el.innerHTML = snap.docs.map(d => {
+            const u = d.data();
+            return `<div class="p-2 rounded-lg bg-slate-50 border border-slate-100 flex justify-between"><span>${u.email}</span><span class="text-xs text-slate-400">${(u.lastLogin || '').slice(0, 10)}</span></div>`;
+          }).join('') || 'No users yet.';
+        }, (err) => console.error('Admin users error:', err));
+        state.unsubs.push(unsubUsers);
+
+        const unsubLogs = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'login_logs'), (snap) => {
+          const el = document.getElementById('admin-logs-list');
+          const logs = snap.docs.map(d => d.data()).sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || '')).slice(0, 15);
+          el.innerHTML = logs.map(l => `<div class="p-2 rounded-lg bg-slate-50 border border-slate-100 flex justify-between"><span>${l.email}</span><span class="text-xs text-slate-400">${(l.timestamp || '').replace('T', ' ').slice(0, 16)}</span></div>`).join('') || 'No logs yet.';
+        }, (err) => console.error('Admin logs error:', err));
+        state.unsubs.push(unsubLogs);
+      }
+    });
+  </script>
+</body>
+</html>
