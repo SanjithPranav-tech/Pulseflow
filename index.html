@@ -1,0 +1,167 @@
+<!-- ... existing code ... -->
+      <!-- Account Controls -->
+      <div class="p-3 border-t border-slate-100 space-y-2">
+        <button id="signout-btn" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition-colors flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          <span class="nav-label">Sign Out</span>
+        </button>
+      </div>
+    </aside>
+<!-- ... existing code ... -->
+        <!-- Right Header Controls: Daily Points + Mobile Sign Out -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="points-pill" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 font-bold text-sm shadow-sm transition-transform">
+            <span class="text-amber-500">★</span>
+            <span id="header-points">0</span>
+            <span class="hidden sm:inline text-xs font-semibold text-amber-600/90">pts</span>
+          </div>
+
+          <button id="mobile-signout-btn" title="Sign Out" class="md:hidden p-1.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-100">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
+        </div>
+      </header>
+<!-- ... existing code ... -->
+    // Environment globals provided by host
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pulseflow-default';
+    const firebaseConfig = {
+  apiKey: "AIzaSyCw3bCciM9_yhrrdmZfflgNaY-jsDA822s",
+  authDomain: "pulseflow-fa1fa.firebaseapp.com",
+  projectId: "pulseflow-fa1fa",
+  storageBucket: "pulseflow-fa1fa.firebasestorage.app",
+  messagingSenderId: "466244394054",
+  appId: "1:466244394054:web:e0989bb5253bac38783e47",
+  measurementId: "G-MDZTJQSLQH"
+};
+
+    /**
+     * OWNER-ONLY ADMIN CONFIGURATION
+     * ------------------------------------------------------------------------
+     * IMPORTANT: Before publishing, replace "your-email@example.com" below
+     * with your actual email address. Only a non-anonymous user signed in
+     * with this exact email (case-insensitive) will see or access the Admin Panel.
+     *
+     * RECOMMENDED FIRESTORE SECURITY RULES (enforce on the backend too):
+     *   match /artifacts/{appId}/public/data/admin_gifts/{docId} {
+     *     allow read, write: if request.auth != null
+     *       && request.auth.token.email == "your-email@example.com";
+     *   }
+     *   match /artifacts/{appId}/public/data/login_logs/{docId} {
+     *     allow create: if request.auth != null;
+     *     allow read: if request.auth != null
+     *       && request.auth.token.email == "your-email@example.com";
+     *   }
+     * ------------------------------------------------------------------------
+     */
+    const ADMIN_EMAIL = "sanjithpranav2008@gmail.com";
+
+    function isOwnerAdmin(user) {
+      return Boolean(
+        user &&
+        !user.isAnonymous &&
+        user.email &&
+        user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+      );
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+<!-- ... existing code ... -->
+    // ---------- Auth State Observer & Firestore Sync ----------
+    onAuthStateChanged(auth, async (user) => {
+      unsubscribers.forEach(u => u());
+      unsubscribers = [];
+      state.user = user;
+
+      if (!user) {
+        state.role = 'user';
+        document.getElementById('sidebar-admin-btn').classList.add('hidden');
+        document.getElementById('mobile-admin-btn').classList.add('hidden');
+        document.getElementById('mobile-admin-btn').classList.remove('flex');
+        document.getElementById('auth-screen').classList.remove('hidden');
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('mobile-nav').classList.add('hidden');
+        document.getElementById('mobile-nav').classList.remove('flex');
+        return;
+      }
+
+      // Check owner-only admin status
+      const isAdmin = isOwnerAdmin(user);
+      state.role = isAdmin ? 'admin' : 'user';
+      document.getElementById('sidebar-admin-btn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('mobile-admin-btn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('mobile-admin-btn').classList.toggle('flex', isAdmin);
+      if (!isAdmin && state.currentView === 'admin') {
+        window.switchView('dashboard');
+      }
+
+      // Show App Shell
+      document.getElementById('auth-screen').classList.add('hidden');
+<!-- ... existing code ... -->
+      // 3. Subscribe to Live Public Analytics (strictly for the owner admin)
+      if (isAdmin) {
+        const unsubUsers = onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'users'),
+          (snap) => {
+            state.adminUsers = snap.docs.map(d => d.data());
+            state.adminUsers.sort((a, b) => (b.lastLogin || '').localeCompare(a.lastLogin || ''));
+            renderAdminPortal();
+          },
+          (err) => console.error('Users analytics error:', err)
+        );
+        unsubscribers.push(unsubUsers);
+
+        const unsubLogs = onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'login_logs'),
+          (snap) => {
+            state.adminLogs = snap.docs.map(d => d.data());
+            state.adminLogs.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+            renderAdminPortal();
+          },
+          (err) => console.error('Login logs error:', err)
+        );
+        unsubscribers.push(unsubLogs);
+
+        const unsubGifts = onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'admin_gifts'),
+          (snap) => {
+            state.adminGifts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            state.adminGifts.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+            renderAdminPortal();
+          },
+          (err) => console.error('Gifts snapshot error:', err)
+        );
+        unsubscribers.push(unsubGifts);
+      }
+    });
+<!-- ... existing code ... -->
+    // ---------- Navigation ----------
+    window.switchView = function(viewId) {
+      if (viewId === 'admin' && !isOwnerAdmin(state.user)) {
+        showToast('Access denied: Admin Portal is restricted to the owner.', 'indigo');
+        if (state.currentView !== 'dashboard') {
+          window.switchView('dashboard');
+        }
+        return;
+      }
+      state.currentView = viewId;
+<!-- ... existing code ... -->
+    document.getElementById('toggle-sidebar-btn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('sidebar-collapsed');
+    });
+
+    // ---------- Interactive Search / Quick Task Bar ----------
+<!-- ... existing code ... -->
+    document.getElementById('admin-gift-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isOwnerAdmin(state.user)) {
+        showToast('Access denied: Only the owner can assign gifts.', 'indigo');
+        return;
+      }
+      const user = document.getElementById('gift-user').value;
+<!-- ... existing code ... -->
