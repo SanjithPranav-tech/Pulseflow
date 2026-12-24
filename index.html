@@ -110,6 +110,7 @@
         <div class="hidden md:block font-bold text-lg text-slate-800 dark:text-white" id="header-title">Dashboard</div>
 
         <div class="flex items-center gap-2">
+          <span id="sync-status" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400 hidden sm:inline-flex items-center gap-1">● Synced</span>
           <button onclick="switchView('wellness')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-bold hover:scale-105 transition">
             ★ <span id="header-points">0</span> pts
           </button>
@@ -345,28 +346,84 @@
 
         <!-- ADMIN PORTAL VIEW -->
         <section id="view-admin" class="hidden space-y-6">
+          <!-- Overview KPI Cards -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-xl font-extrabold flex items-center gap-2">👑 Admin Portal</h2>
-              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 text-xs font-bold">System Overview</span>
+              <div class="flex items-center gap-2">
+                <button onclick="refreshAdminData()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 text-xs font-bold transition">↻ Refresh Firestore</button>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 text-xs font-bold">Owner Only</span>
+              </div>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                <p class="text-xs text-slate-500 font-medium">Total Tasks</p>
+                <p class="text-xs text-slate-500 font-medium">Your Tasks</p>
                 <p class="text-2xl font-extrabold mt-1" id="admin-total-tasks">0</p>
               </div>
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                <p class="text-xs text-slate-500 font-medium">Total XP</p>
+                <p class="text-xs text-slate-500 font-medium">Your XP</p>
                 <p class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1" id="admin-total-xp">0</p>
               </div>
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                <p class="text-xs text-slate-500 font-medium">Active Users</p>
-                <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">1</p>
+                <p class="text-xs text-slate-500 font-medium">Registered Users</p>
+                <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1" id="admin-users-count">0</p>
               </div>
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                <p class="text-xs text-slate-500 font-medium">App Status</p>
-                <p class="text-lg font-extrabold text-emerald-500 mt-1.5">Healthy</p>
+                <p class="text-xs text-slate-500 font-medium">Total Logins</p>
+                <p class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1" id="admin-logins-count">0</p>
               </div>
+            </div>
+          </div>
+
+          <!-- Admin Gift Points / Bonus XP Tool -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-base flex items-center gap-2">🎁 Gift Points &amp; Bonus XP</h3>
+            <form id="admin-gift-form" class="grid md:grid-cols-4 gap-3">
+              <select id="gift-user-select" class="md:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="self">Loading users...</option>
+              </select>
+              <input id="gift-amount" type="number" min="1" max="5000" value="50" required placeholder="XP / Pts" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold transition shadow-md shadow-amber-500/10">Send Gift</button>
+              <input id="gift-reason" type="text" placeholder="Optional reason (e.g. Daily MVP reward!)" class="md:col-span-4 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </form>
+          </div>
+
+          <!-- Registered Users List -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-base">👥 Registered Users</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase tracking-wide">
+                    <th class="py-2.5 px-2">Name</th>
+                    <th class="py-2.5 px-2">Email</th>
+                    <th class="py-2.5 px-2">Level / XP</th>
+                    <th class="py-2.5 px-2">Last Login</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr><td colspan="4" class="py-4 text-center text-slate-400 italic">Open Admin Portal or click Refresh to load users.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Login Activity Logs -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-base">📜 Recent Login Logs</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase tracking-wide">
+                    <th class="py-2.5 px-2">Email</th>
+                    <th class="py-2.5 px-2">Name</th>
+                    <th class="py-2.5 px-2">Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-logs-tbody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr><td colspan="3" class="py-4 text-center text-slate-400 italic">No login logs loaded yet.</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -407,6 +464,15 @@
 
     const STORAGE_KEY = 'pulseflow_data_v1';
 
+    function setSyncBadge(text, ok = true) {
+      const el = document.getElementById('sync-status');
+      if (!el) return;
+      el.textContent = text;
+      el.className = ok
+        ? 'text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400 hidden sm:inline-flex items-center gap-1'
+        : 'text-[11px] font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400 hidden sm:inline-flex items-center gap-1';
+    }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -419,11 +485,14 @@
           sleep: state.sleep
         }));
       } catch (e) {
-        console.warn('Could not save state:', e);
+        console.warn('Could not save local state:', e);
+      }
+      if (typeof window.syncStateToFirestore === 'function' && state.user) {
+        window.syncStateToFirestore();
       }
     }
 
-    function loadState() {
+    function loadLocalState() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
         if (!saved) return;
@@ -434,12 +503,19 @@
         state.water = saved.water || 0;
         state.mood = saved.mood || 'Not set';
         state.sleep = saved.sleep || 0;
-        document.getElementById('water-count').textContent = state.water;
-        document.getElementById('current-mood').textContent = state.mood;
-        document.getElementById('sleep-hours').textContent = state.sleep;
+        applyStateToDOM();
       } catch (e) {
-        console.warn('Could not load state:', e);
+        console.warn('Could not load local state:', e);
       }
+    }
+
+    function applyStateToDOM() {
+      document.getElementById('water-count').textContent = state.water;
+      document.getElementById('current-mood').textContent = state.mood;
+      document.getElementById('sleep-hours').textContent = state.sleep;
+      renderTasks();
+      renderWaterIndicators();
+      updateStatsUI();
     }
 
     const titles = {
@@ -459,7 +535,7 @@
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 2800);
+      setTimeout(() => toast.classList.add('hidden'), 3000);
     }
 
     function switchView(view) {
@@ -481,6 +557,9 @@
       if (view === 'admin') {
         document.getElementById('admin-total-tasks').textContent = state.tasks.length;
         document.getElementById('admin-total-xp').textContent = state.xp;
+        if (typeof window.refreshAdminData === 'function') {
+          window.refreshAdminData();
+        }
       }
     }
 
@@ -514,6 +593,10 @@
       document.getElementById('daily-completion-pct').textContent = pct + '%';
       document.getElementById('daily-progress-bar').style.width = pct + '%';
       document.getElementById('daily-completion-stats').textContent = done + ' of ' + total + ' tasks completed';
+      const admTasks = document.getElementById('admin-total-tasks');
+      const admXp = document.getElementById('admin-total-xp');
+      if (admTasks) admTasks.textContent = total;
+      if (admXp) admXp.textContent = state.xp;
     }
 
     function playCompletionChime() {
@@ -845,10 +928,10 @@
         '</div>';
     }
 
-    loadState();
+    loadLocalState();
   </script>
 
-  <!-- Firebase Auth (Google Sign-In) -->
+  <!-- Firebase Auth + Cloud Firestore -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -858,6 +941,19 @@
       signOut as firebaseSignOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      collection,
+      getDocs,
+      query,
+      orderBy,
+      limit,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCw3bCciM9_yhrrdmZfflgNaY-jsDA822s",
@@ -870,12 +966,216 @@
     };
 
     const ADMIN_EMAIL = "sanjithpranav2008@gmail.com";
+    const APP_PATH = "artifacts/pulseflow-default";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
 
+    // Firestore Sync Helpers
+    window.syncStateToFirestore = async function () {
+      if (!state.user || !state.user.uid) return;
+      try {
+        setSyncBadge("↻ Syncing...", false);
+        const stateRef = doc(db, APP_PATH, "users", state.user.uid, "data", "state");
+        await setDoc(stateRef, {
+          xp: state.xp,
+          points: state.points,
+          level: state.level,
+          tasks: state.tasks,
+          water: state.water,
+          mood: state.mood,
+          sleep: state.sleep,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        const publicUserRef = doc(db, APP_PATH, "public", "data", "users", state.user.uid);
+        await setDoc(publicUserRef, {
+          uid: state.user.uid,
+          email: state.user.email,
+          name: state.user.name,
+          xp: state.xp,
+          points: state.points,
+          level: state.level,
+          lastActive: serverTimestamp()
+        }, { merge: true });
+
+        setSyncBadge("● Synced", true);
+      } catch (err) {
+        console.error("Firestore sync error:", err);
+        setSyncBadge("● Offline", false);
+      }
+    };
+
+    async function loadUserFromFirestore(user) {
+      try {
+        const stateRef = doc(db, APP_PATH, "users", user.uid, "data", "state");
+        const snap = await getDoc(stateRef);
+        if (snap.exists()) {
+          const data = snap.data();
+          state.xp = typeof data.xp === "number" ? data.xp : state.xp;
+          state.points = typeof data.points === "number" ? data.points : state.points;
+          state.level = typeof data.level === "number" ? data.level : Math.floor(state.xp / 100) + 1;
+          state.tasks = Array.isArray(data.tasks) ? data.tasks : state.tasks;
+          state.water = typeof data.water === "number" ? data.water : state.water;
+          state.mood = data.mood || state.mood;
+          state.sleep = typeof data.sleep === "number" ? data.sleep : state.sleep;
+          applyStateToDOM();
+        }
+        setSyncBadge("● Synced", true);
+      } catch (err) {
+        console.error("Error loading user state:", err);
+        setSyncBadge("● Offline", false);
+      }
+    }
+
+    async function recordLogin(user) {
+      try {
+        const userRef = doc(db, APP_PATH, "public", "data", "users", user.uid);
+        await setDoc(userRef, {
+          uid: user.uid,
+          email: user.email,
+          name: user.displayName || "Friend",
+          xp: state.xp,
+          points: state.points,
+          level: state.level,
+          lastLogin: serverTimestamp()
+        }, { merge: true });
+
+        const logsCol = collection(db, APP_PATH, "public", "data", "login_logs");
+        await addDoc(logsCol, {
+          uid: user.uid,
+          email: user.email,
+          name: user.displayName || "Friend",
+          timestamp: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Error recording login:", err);
+      }
+    }
+
+    function formatTs(ts) {
+      if (!ts) return "Just now";
+      if (typeof ts.toDate === "function") {
+        return ts.toDate().toLocaleString();
+      }
+      return String(ts);
+    }
+
+    // Admin Data Loader
+    window.refreshAdminData = async function () {
+      if (!state.user || !state.user.isAdmin) return;
+      const usersTbody = document.getElementById("admin-users-tbody");
+      const logsTbody = document.getElementById("admin-logs-tbody");
+      const giftSelect = document.getElementById("gift-user-select");
+
+      try {
+        const usersSnap = await getDocs(collection(db, APP_PATH, "public", "data", "users"));
+        const users = [];
+        usersSnap.forEach(d => users.push({ id: d.id, ...d.data() }));
+        document.getElementById("admin-users-count").textContent = users.length;
+
+        if (users.length === 0) {
+          usersTbody.innerHTML = '<tr><td colspan="4" class="py-4 text-center text-slate-400 italic">No registered users found yet.</td></tr>';
+        } else {
+          usersTbody.innerHTML = users.map(u =>
+            '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">' +
+              '<td class="py-2.5 px-2 font-semibold">' + (u.name || "—") + '</td>' +
+              '<td class="py-2.5 px-2 text-slate-500">' + (u.email || "—") + '</td>' +
+              '<td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300 font-bold">LVL ' + (u.level || 1) + '</span> ' + (u.xp || 0) + ' XP</td>' +
+              '<td class="py-2.5 px-2 text-slate-400">' + formatTs(u.lastLogin || u.lastActive) + '</td>' +
+            '</tr>'
+          ).join("");
+        }
+
+        giftSelect.innerHTML = users.map(u =>
+          '<option value="' + u.id + '">' + (u.name || u.email) + ' (' + (u.email || u.id) + ')</option>'
+        ).join("");
+        if (!users.length) {
+          giftSelect.innerHTML = '<option value="' + state.user.uid + '">' + state.user.name + ' (You)</option>';
+        }
+      } catch (err) {
+        console.error("Admin users load error:", err);
+        usersTbody.innerHTML = '<tr><td colspan="4" class="py-4 text-center text-rose-500">Could not load users: ' + err.code + '</td></tr>';
+      }
+
+      try {
+        const logsQuery = query(collection(db, APP_PATH, "public", "data", "login_logs"), orderBy("timestamp", "desc"), limit(20));
+        const logsSnap = await getDocs(logsQuery);
+        const logs = [];
+        logsSnap.forEach(d => logs.push(d.data()));
+        document.getElementById("admin-logins-count").textContent = logs.length;
+
+        if (logs.length === 0) {
+          logsTbody.innerHTML = '<tr><td colspan="3" class="py-4 text-center text-slate-400 italic">No login logs recorded yet.</td></tr>';
+        } else {
+          logsTbody.innerHTML = logs.map(l =>
+            '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">' +
+              '<td class="py-2.5 px-2 font-medium">' + (l.email || "—") + '</td>' +
+              '<td class="py-2.5 px-2 text-slate-500">' + (l.name || "—") + '</td>' +
+              '<td class="py-2.5 px-2 text-slate-400">' + formatTs(l.timestamp) + '</td>' +
+            '</tr>'
+          ).join("");
+        }
+      } catch (err) {
+        console.error("Admin logs load error:", err);
+        logsTbody.innerHTML = '<tr><td colspan="3" class="py-4 text-center text-rose-500">Could not load logs: ' + err.code + '</td></tr>';
+      }
+    };
+
+    // Admin Gift Points Handler
+    document.getElementById("admin-gift-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.user || !state.user.isAdmin) return;
+      const targetUid = document.getElementById("gift-user-select").value;
+      const amount = parseInt(document.getElementById("gift-amount").value, 10);
+      const reason = document.getElementById("gift-reason").value.trim() || "Admin Gift";
+
+      if (!targetUid || isNaN(amount) || amount <= 0) {
+        showToast("Enter a valid bonus amount.");
+        return;
+      }
+
+      if (targetUid === state.user.uid) {
+        addXP(amount, reason);
+        document.getElementById("gift-reason").value = "";
+        window.refreshAdminData();
+        return;
+      }
+
+      try {
+        const targetStateRef = doc(db, APP_PATH, "users", targetUid, "data", "state");
+        const snap = await getDoc(targetStateRef);
+        const cur = snap.exists() ? snap.data() : {};
+        const newXp = (cur.xp || 0) + amount;
+        const newPts = (cur.points || 0) + amount;
+        const newLvl = Math.floor(newXp / 100) + 1;
+
+        await setDoc(targetStateRef, {
+          xp: newXp,
+          points: newPts,
+          level: newLvl,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        await setDoc(doc(db, APP_PATH, "public", "data", "users", targetUid), {
+          xp: newXp,
+          points: newPts,
+          level: newLvl
+        }, { merge: true });
+
+        showToast("🎁 Sent +" + amount + " XP (" + reason + ")!");
+        document.getElementById("gift-reason").value = "";
+        window.refreshAdminData();
+      } catch (err) {
+        console.error("Gift points error:", err);
+        showToast("Gift failed: " + err.code + " (Add || isAdmin() to /users/{uid} rule)");
+      }
+    });
+
+    // Auth Handlers
     const googleBtn = document.getElementById("google-signin-btn");
     if (googleBtn) {
       googleBtn.addEventListener("click", async () => {
@@ -891,20 +1191,16 @@
     async function handleSignOut() {
       await firebaseSignOut(auth);
       state.user = null;
-      const adminBtn = document.getElementById("sidebar-admin-btn");
-      if (adminBtn) adminBtn.classList.add("hidden");
+      document.getElementById("sidebar-admin-btn").classList.add("hidden");
       document.getElementById("app-shell").classList.add("hidden");
       document.getElementById("auth-screen").classList.remove("hidden");
       showToast("Signed out cleanly.");
     }
 
-    const desktopSignOut = document.getElementById("signout-btn");
-    if (desktopSignOut) desktopSignOut.addEventListener("click", handleSignOut);
+    document.getElementById("signout-btn").addEventListener("click", handleSignOut);
+    document.getElementById("mobile-signout-btn").addEventListener("click", handleSignOut);
 
-    const mobileSignOut = document.getElementById("mobile-signout-btn");
-    if (mobileSignOut) mobileSignOut.addEventListener("click", handleSignOut);
-
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
         const isAdmin = user.email && user.email.toLowerCase() === ADMIN_EMAIL;
         state.user = {
@@ -918,24 +1214,14 @@
         document.getElementById("app-shell").classList.remove("hidden");
         document.getElementById("user-display-name").textContent = state.user.name;
         document.getElementById("user-email-label").textContent = state.user.email;
+        document.getElementById("sidebar-admin-btn").classList.toggle("hidden", !isAdmin);
 
-        const adminBtn = document.getElementById("sidebar-admin-btn");
-        if (adminBtn) {
-          if (isAdmin) {
-            adminBtn.classList.remove("hidden");
-          } else {
-            adminBtn.classList.add("hidden");
-          }
-        }
-
-        renderTasks();
-        renderWaterIndicators();
-        updateStatsUI();
+        await loadUserFromFirestore(user);
+        await recordLogin(user);
         showToast(isAdmin ? "Welcome back, Admin " + state.user.name + "! 👑" : "Welcome, " + state.user.name + "! 🚀");
       } else {
         state.user = null;
-        const adminBtn = document.getElementById("sidebar-admin-btn");
-        if (adminBtn) adminBtn.classList.add("hidden");
+        document.getElementById("sidebar-admin-btn").classList.add("hidden");
         document.getElementById("app-shell").classList.add("hidden");
         document.getElementById("auth-screen").classList.remove("hidden");
       }
