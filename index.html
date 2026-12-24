@@ -123,6 +123,15 @@
 
         <!-- DASHBOARD VIEW -->
         <section id="view-dashboard" class="space-y-6">
+          <!-- Global Announcement Banner -->
+          <div id="global-banner" class="hidden rounded-2xl p-4 border flex items-start justify-between gap-3 shadow-sm bg-indigo-50 border-indigo-200 text-indigo-900 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-200">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="text-lg shrink-0" id="global-banner-icon">📢</span>
+              <p class="text-sm font-medium leading-snug" id="global-banner-text"></p>
+            </div>
+            <button type="button" onclick="document.getElementById('global-banner').classList.add('hidden')" class="text-xs opacity-60 hover:opacity-100 font-bold px-1.5 shrink-0" title="Dismiss">✕</button>
+          </div>
+
           <div class="grid md:grid-cols-3 gap-5">
             <!-- Daily Progress Card -->
             <div class="md:col-span-2 bg-gradient-to-br from-indigo-600 to-indigo-700 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden">
@@ -373,6 +382,25 @@
                 <p class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1" id="admin-logins-count">0</p>
               </div>
             </div>
+          </div>
+
+          <!-- Global Announcement Banner Editor -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-base flex items-center gap-2">📢 Global Announcement Banner</h3>
+            <form id="admin-banner-form" class="space-y-3">
+              <input id="banner-input" type="text" placeholder="Type a message for all signed-in users (leave blank to hide)..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <select id="banner-style" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-xs font-medium focus:ring-2 focus:ring-indigo-500">
+                  <option value="info">📢 Info (Indigo)</option>
+                  <option value="success">🎉 Celebration (Emerald)</option>
+                  <option value="warning">⚠️ Important (Amber)</option>
+                </select>
+                <div class="flex gap-2">
+                  <button type="button" id="banner-clear-btn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold transition">Hide Banner</button>
+                  <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-md shadow-indigo-500/10">Publish Banner</button>
+                </div>
+              </div>
+            </form>
           </div>
 
           <!-- Admin Gift Points / Bonus XP Tool -->
@@ -1175,6 +1203,86 @@
       }
     });
 
+    // Global Announcement Banner
+    const BANNER_STYLES = {
+      info: {
+        icon: "📢",
+        cls: "rounded-2xl p-4 border flex items-start justify-between gap-3 shadow-sm bg-indigo-50 border-indigo-200 text-indigo-900 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-200"
+      },
+      success: {
+        icon: "🎉",
+        cls: "rounded-2xl p-4 border flex items-start justify-between gap-3 shadow-sm bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-200"
+      },
+      warning: {
+        icon: "⚠️",
+        cls: "rounded-2xl p-4 border flex items-start justify-between gap-3 shadow-sm bg-amber-50 border-amber-200 text-amber-900 dark:bg-amber-950/50 dark:border-amber-800 dark:text-amber-200"
+      }
+    };
+
+    async function loadGlobalBanner() {
+      const bannerEl = document.getElementById("global-banner");
+      if (!bannerEl) return;
+      try {
+        const snap = await getDoc(doc(db, APP_PATH, "public", "data", "announcements", "global"));
+        if (snap.exists() && snap.data().active && snap.data().message) {
+          const data = snap.data();
+          const style = BANNER_STYLES[data.style] || BANNER_STYLES.info;
+          bannerEl.className = style.cls;
+          document.getElementById("global-banner-icon").textContent = style.icon;
+          document.getElementById("global-banner-text").textContent = data.message;
+
+          const inputEl = document.getElementById("banner-input");
+          const styleEl = document.getElementById("banner-style");
+          if (inputEl) inputEl.value = data.message;
+          if (styleEl && data.style) styleEl.value = data.style;
+        } else {
+          bannerEl.classList.add("hidden");
+        }
+      } catch (err) {
+        console.warn("Could not load global banner:", err);
+      }
+    }
+
+    document.getElementById("admin-banner-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.user || !state.user.isAdmin) return;
+      const message = document.getElementById("banner-input").value.trim();
+      const style = document.getElementById("banner-style").value;
+      try {
+        await setDoc(doc(db, APP_PATH, "public", "data", "announcements", "global"), {
+          message: message,
+          style: style,
+          active: message.length > 0,
+          updatedBy: state.user.email,
+          updatedAt: serverTimestamp()
+        });
+        await loadGlobalBanner();
+        showToast(message ? "📢 Global banner published!" : "Banner hidden.");
+      } catch (err) {
+        console.error("Banner publish error:", err);
+        showToast("Banner error: " + err.code);
+      }
+    });
+
+    document.getElementById("banner-clear-btn")?.addEventListener("click", async () => {
+      if (!state.user || !state.user.isAdmin) return;
+      try {
+        await setDoc(doc(db, APP_PATH, "public", "data", "announcements", "global"), {
+          message: "",
+          style: "info",
+          active: false,
+          updatedBy: state.user.email,
+          updatedAt: serverTimestamp()
+        });
+        document.getElementById("banner-input").value = "";
+        await loadGlobalBanner();
+        showToast("Global banner hidden.");
+      } catch (err) {
+        console.error("Banner clear error:", err);
+        showToast("Banner error: " + err.code);
+      }
+    });
+
     // Auth Handlers
     const googleBtn = document.getElementById("google-signin-btn");
     if (googleBtn) {
@@ -1218,6 +1326,7 @@
 
         await loadUserFromFirestore(user);
         await recordLogin(user);
+        await loadGlobalBanner();
         showToast(isAdmin ? "Welcome back, Admin " + state.user.name + "! 👑" : "Welcome, " + state.user.name + "! 🚀");
       } else {
         state.user = null;
