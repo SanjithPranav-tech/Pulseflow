@@ -1,30 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PulseFlow — Productivity & Wellness Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen font-sans transition-colors duration-200">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-indigo-600 transition-all"></div>
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold text-white bg-indigo-600 dark:bg-indigo-500 transition-all duration-300 transform scale-100 flex items-center gap-2"></div>
 
   <!-- Auth Screen -->
-  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-200 rounded-2xl shadow-xl p-8 max-w-md w-full text-center space-y-6">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold text-2xl shadow-md">P</div>
-      <div>
-        <h1 class="text-2xl font-bold text-slate-900">PulseFlow</h1>
-        <p class="text-slate-500 text-sm mt-1">Gamified productivity & wellness hub</p>
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-indigo-50 via-slate-50 to-emerald-50 dark:from-slate-950 dark:via-indigo-950/20 dark:to-slate-950">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-8 max-w-md w-full text-center space-y-6 relative overflow-hidden">
+      <!-- Decorative radial gradient -->
+      <div class="absolute -top-24 -left-24 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl"></div>
+      
+      <!-- Brand Logo Emblem -->
+      <div class="relative w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center shadow-lg">
+        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          <path d="M6 10h2l2-4 3 8 2-5 2 2" stroke="white" stroke-width="2"/>
+        </svg>
       </div>
-      <button id="google-signin-btn" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm flex items-center justify-center gap-3 transition">
+      <div>
+        <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-500 bg-clip-text text-transparent dark:from-indigo-400 dark:to-emerald-400">PulseFlow</h1>
+        <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">Gamified Productivity, Wellness & AI Companion</p>
+      </div>
+      <button id="google-signin-btn" class="w-full py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center gap-3 transition shadow-lg shadow-indigo-500/10 active:scale-[0.98]">
         <svg class="w-5 h-5" viewBox="0 0 24 24">
           <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/>
         </svg>
@@ -34,23 +50,52 @@
   </div>
 
   <!-- Main App Shell -->
-  <div id="app-shell" class="hidden min-h-screen flex">
+  <div id="app-shell" class="hidden min-h-screen flex flex-col md:flex-row">
     <!-- Sidebar -->
-    <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-between p-4 shrink-0">
+    <aside id="sidebar" class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between p-4 shrink-0 hidden md:flex">
       <div class="space-y-6">
         <div class="flex items-center gap-3 px-2">
-          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">P</div>
-          <span class="font-bold text-lg">PulseFlow</span>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center shadow-md">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+          </div>
+          <span class="font-bold text-xl tracking-tight bg-gradient-to-r from-indigo-600 to-emerald-500 bg-clip-text text-transparent dark:from-indigo-400 dark:to-emerald-400">PulseFlow</span>
         </div>
+
+        <!-- Level Progress -->
+        <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-3 border border-slate-100 dark:border-slate-800 space-y-1.5">
+          <div class="flex justify-between items-center text-xs font-semibold">
+            <span class="text-indigo-600 dark:text-indigo-400" id="user-level-badge">LVL 1 Novice</span>
+            <span class="text-slate-500" id="user-xp-ratio">0 / 100 XP</span>
+          </div>
+          <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+            <div id="xp-bar" class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
         <nav class="space-y-1">
-          <button onclick="switchView('dashboard')" id="nav-dashboard" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold bg-indigo-50 text-indigo-700">Dashboard</button>
-          <button onclick="switchView('wellness')" id="nav-wellness" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Wellness</button>
-          <button onclick="switchView('admin')" id="sidebar-admin-btn" class="hidden w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100">Admin Portal</button>
+          <button onclick="switchView('dashboard')" id="nav-dashboard" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300">
+            📊 Dashboard
+          </button>
+          <button onclick="switchView('wellness')" id="nav-wellness" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
+            🌱 Wellness & Habits
+          </button>
+          <button onclick="switchView('ai')" id="nav-ai" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
+            🤖 PulseAI Agent
+          </button>
+          <button onclick="switchView('admin')" id="sidebar-admin-btn" class="hidden w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5 text-amber-700 bg-amber-50 dark:text-amber-300 dark:bg-amber-950/40 hover:bg-amber-100/50">
+            👑 Admin Portal
+          </button>
         </nav>
       </div>
-      <div class="p-3 border-t border-slate-100 space-y-2">
-        <p id="user-email-label" class="text-xs text-slate-500 truncate px-1"></p>
-        <button id="signout-btn" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center justify-center gap-2 transition">
+
+      <div class="border-t border-slate-100 dark:border-slate-800 pt-3 space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <p id="user-email-label" class="text-xs text-slate-500 dark:text-slate-400 truncate max-w-[140px]"></p>
+          <button id="theme-toggle" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400" title="Toggle Theme">🌓</button>
+        </div>
+        <button id="signout-btn" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center justify-center gap-2 transition">
           Sign Out
         </button>
       </div>
@@ -59,283 +104,658 @@
     <!-- Content Area -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Top Header -->
-      <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-2 md:hidden font-bold text-indigo-600">PulseFlow</div>
-        <div class="hidden md:block font-semibold text-slate-800" id="header-title">Dashboard</div>
+      <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2 md:hidden">
+          <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center font-bold text-xs">P</div>
+          <span class="font-bold text-lg text-indigo-600 dark:text-indigo-400">PulseFlow</span>
+        </div>
+        <div class="hidden md:block font-bold text-lg text-slate-800 dark:text-white" id="header-title">Dashboard</div>
+        
         <div class="flex items-center gap-2">
-          <div id="points-pill" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-semibold">
-            <span>★</span>
-            <span id="header-points">0</span>
-            <span>pts</span>
-          </div>
-          <button id="mobile-signout-btn" class="md:hidden px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold">Sign Out</button>
+          <!-- Reward Shop trigger -->
+          <button onclick="switchView('wellness')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-bold hover:scale-105 transition">
+            ★ <span id="header-points">0</span> pts
+          </button>
+          <button id="mobile-signout-btn" class="md:hidden px-2.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-semibold">Sign Out</button>
         </div>
       </header>
 
-      <!-- Views -->
-      <main class="p-4 sm:p-6 max-w-5xl w-full mx-auto space-y-6 pb-20 md:pb-6">
-        <!-- Dashboard View -->
+      <!-- Main Scrollable Views -->
+      <main class="flex-1 p-4 sm:p-6 max-w-5xl w-full mx-auto space-y-6 overflow-y-auto pb-24 md:pb-8">
+        
+        <!-- DASHBOARD VIEW -->
         <section id="view-dashboard" class="space-y-6">
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-            <h2 class="font-bold text-base mb-3">Quick Add Task (+10 pts)</h2>
-            <form id="task-form" class="flex gap-2">
-              <input id="task-input" type="text" required placeholder="What do you want to finish today?" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Add</button>
+          <!-- Top Row: Welcome Card + Pomodoro Timer -->
+          <div class="grid md:grid-cols-3 gap-5">
+            <!-- Daily Progress Card -->
+            <div class="md:col-span-2 bg-gradient-to-br from-indigo-600 to-indigo-700 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden">
+              <div class="absolute right-0 top-0 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+              <h2 class="text-xl font-extrabold tracking-tight">Welcome back, <span id="user-display-name">Achiever</span>!</h2>
+              <p class="text-indigo-100 text-xs mt-1">Keep flowing. Let's finish today's tasks and stay mindful.</p>
+              
+              <div class="mt-6 space-y-2">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span>Today's Completion</span>
+                  <span id="daily-completion-pct">0%</span>
+                </div>
+                <div class="w-full bg-white/20 h-2.5 rounded-full overflow-hidden">
+                  <div id="daily-progress-bar" class="bg-emerald-400 h-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p class="text-[11px] text-indigo-100" id="daily-completion-stats">0 of 0 tasks completed</p>
+              </div>
+            </div>
+
+            <!-- Pomodoro Focus Timer -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+              <div class="flex justify-between items-center">
+                <h3 class="font-bold text-sm tracking-wide text-slate-500 dark:text-slate-400 uppercase">🍅 Focus Timer</h3>
+                <span id="timer-status" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-300">Focus Session</span>
+              </div>
+              <div class="text-center py-4">
+                <span id="timer-display" class="text-4xl font-extrabold tracking-tight text-slate-800 dark:text-white tabular-nums">25:00</span>
+              </div>
+              <div class="flex gap-2">
+                <button id="timer-toggle-btn" onclick="toggleTimer()" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Start</button>
+                <button onclick="resetTimer()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 transition">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Task Entry & Management -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
+            <h2 class="font-bold text-base flex items-center gap-2">📝 Task Hub <span class="text-xs font-semibold text-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full">+10 XP</span></h2>
+            
+            <form id="task-form" class="space-y-3">
+              <div class="flex flex-col md:flex-row gap-2">
+                <input id="task-input" type="text" required placeholder="What do you want to finish today?" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <div class="flex gap-2">
+                  <select id="task-category" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-xs font-medium focus:ring-2 focus:ring-indigo-500">
+                    <option value="Coding">💻 Coding</option>
+                    <option value="Study">📚 Study</option>
+                    <option value="Gym">💪 Gym</option>
+                    <option value="Work">💼 Work</option>
+                    <option value="Life">🌟 Life</option>
+                  </select>
+                  <select id="task-priority" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-xs font-medium focus:ring-2 focus:ring-indigo-500">
+                    <option value="High">🔴 High</option>
+                    <option value="Medium" selected>🟡 Medium</option>
+                    <option value="Low">🔵 Low</option>
+                  </select>
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition whitespace-nowrap shadow-md shadow-indigo-500/10">Add Task</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Tasks Filter & List -->
+            <div class="pt-2">
+              <div class="flex gap-1.5 overflow-x-auto pb-2">
+                <button onclick="filterTasks('all')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-300">All</button>
+                <button onclick="filterTasks('Coding')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Coding</button>
+                <button onclick="filterTasks('Study')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Study</button>
+                <button onclick="filterTasks('Gym')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Gym</button>
+                <button onclick="filterTasks('Work')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Work</button>
+                <button onclick="filterTasks('Life')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Life</button>
+              </div>
+              <ul id="task-list" class="space-y-2.5 mt-3">
+                <li class="text-slate-400 text-sm italic py-4 text-center">Loading your tasks...</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- WELLNESS & HABITS VIEW -->
+        <section id="view-wellness" class="hidden space-y-6">
+          <div class="grid md:grid-cols-3 gap-5">
+            <!-- Water Card -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">
+              <div class="flex justify-between items-center">
+                <h3 class="font-bold text-sm text-sky-600 dark:text-sky-400">💧 Water Hydration</h3>
+                <span class="text-xs text-sky-500 font-semibold">+5 XP / glass</span>
+              </div>
+              <div class="py-2 text-center">
+                <p class="text-3xl font-extrabold text-sky-600 dark:text-sky-400"><span id="water-count">0</span> / 8 <span class="text-sm font-medium text-slate-400">glasses</span></p>
+                <div class="flex justify-center gap-1.5 mt-3" id="water-glass-indicators">
+                  <!-- 8 dots/cups -->
+                </div>
+              </div>
+              <button onclick="logWater()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shadow-md shadow-sky-500/10">Log Glass</button>
+            </div>
+
+            <!-- Mood Card -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">
+              <h3 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">🧠 Daily Mood Check</h3>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setMood('Energized')" class="p-2 rounded-xl border border-slate-100 hover:border-emerald-500 bg-emerald-50/50 hover:bg-emerald-50 text-emerald-700 text-xs font-semibold text-center transition">⚡ Energized</button>
+                <button onclick="setMood('Focused')" class="p-2 rounded-xl border border-slate-100 hover:border-indigo-500 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-700 text-xs font-semibold text-center transition">🎯 Focused</button>
+                <button onclick="setMood('Calm')" class="p-2 rounded-xl border border-slate-100 hover:border-sky-500 bg-sky-50/50 hover:bg-sky-50 text-sky-700 text-xs font-semibold text-center transition">🌊 Calm</button>
+                <button onclick="setMood('Tired')" class="p-2 rounded-xl border border-slate-100 hover:border-amber-500 bg-amber-50/50 hover:bg-amber-50 text-amber-700 text-xs font-semibold text-center transition">🥱 Tired</button>
+              </div>
+              <p class="text-xs text-slate-500 text-center">Current: <span id="current-mood" class="font-bold text-slate-800 dark:text-slate-200">Not set</span></p>
+            </div>
+
+            <!-- Sleep Tracker -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">
+              <div class="flex justify-between items-center">
+                <h3 class="font-bold text-sm text-purple-600 dark:text-purple-400">😴 Sleep Tracker</h3>
+                <span class="text-xs text-purple-500 font-semibold">+10 XP</span>
+              </div>
+              <div class="py-2 text-center">
+                <p class="text-3xl font-extrabold text-purple-600 dark:text-purple-400"><span id="sleep-hours">0</span> <span class="text-sm font-medium text-slate-400">hrs</span></p>
+                <p class="text-xs text-slate-500 mt-1" id="sleep-quality">Goal: 8 hours</p>
+              </div>
+              <div class="flex gap-2">
+                <input id="sleep-input" type="number" step="0.5" min="0" max="24" placeholder="Hrs (e.g. 7.5)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500" />
+                <button onclick="logSleep()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition shadow-md shadow-purple-500/10">Save</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Habits & Reward Shop -->
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- Habits Checklist -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
+              <h3 class="font-bold text-base flex items-center gap-2">✅ Daily Habits <span class="text-xs font-semibold text-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full">+15 XP each</span></h3>
+              <ul id="habit-list" class="space-y-2.5">
+                <li class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <label class="flex items-center gap-3 cursor-pointer flex-1">
+                    <input type="checkbox" onchange="toggleHabit(this, 'Read 20 mins')" class="w-4 h-4 accent-indigo-600 rounded" />
+                    <span class="text-sm font-medium">Read 20 minutes</span>
+                  </label>
+                  <span class="text-xs font-bold text-emerald-500">+15 XP</span>
+                </li>
+                <li class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <label class="flex items-center gap-3 cursor-pointer flex-1">
+                    <input type="checkbox" onchange="toggleHabit(this, 'Stretch / Mobility')" class="w-4 h-4 accent-indigo-600 rounded" />
+                    <span class="text-sm font-medium">Stretch / Mobility (10 mins)</span>
+                  </label>
+                  <span class="text-xs font-bold text-emerald-500">+15 XP</span>
+                </li>
+                <li class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <label class="flex items-center gap-3 cursor-pointer flex-1">
+                    <input type="checkbox" onchange="toggleHabit(this, 'No screens before bed')" class="w-4 h-4 accent-indigo-600 rounded" />
+                    <span class="text-sm font-medium">No screens 30m before bed</span>
+                  </label>
+                  <span class="text-xs font-bold text-emerald-500">+15 XP</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Reward Shop -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="font-bold text-base">🏆 Reward Shop</h3>
+                <span class="text-xs font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 px-2.5 py-1 rounded-full">★ <span id="shop-points">0</span> pts</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <div>
+                    <p class="text-sm font-semibold">☕ Guilt-Free Coffee / Treat</p>
+                    <p class="text-xs text-slate-500">Take a proper break</p>
+                  </div>
+                  <button onclick="redeemReward(30, 'Guilt-Free Coffee')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">30 pts</button>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <div>
+                    <p class="text-sm font-semibold">🎮 1 Hour Gaming / Show</p>
+                    <p class="text-xs text-slate-500">Uninterrupted leisure time</p>
+                  </div>
+                  <button onclick="redeemReward(60, '1 Hour Leisure')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">60 pts</button>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <div>
+                    <p class="text-sm font-semibold">🛍️ Small Wishlist Item</p>
+                    <p class="text-xs text-slate-500">Reward a big streak</p>
+                  </div>
+                  <button onclick="redeemReward(150, 'Wishlist Item')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">150 pts</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PULSE AI AGENT VIEW -->
+        <section id="view-ai" class="hidden space-y-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm flex flex-col h-[calc(100vh-12rem)] min-h-[450px] overflow-hidden">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center text-lg shadow-sm">🤖</div>
+                <div>
+                  <h2 class="font-bold text-sm">PulseAI Companion</h2>
+                  <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">● Online — Ready to optimize your day</p>
+                </div>
+              </div>
+              <button onclick="clearChat()" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-medium px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Clear</button>
+            </div>
+
+            <div id="ai-chat-box" class="flex-1 p-4 overflow-y-auto space-y-3">
+              <div class="flex gap-2.5 max-w-[85%]">
+                <div class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs shrink-0">🤖</div>
+                <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200">
+                  Hey there! I'm PulseAI. Ask me to break down a tough task, suggest a quick wellness reset, or give you a focus tip.
+                </div>
+              </div>
+            </div>
+
+            <form id="ai-form" class="p-3 border-t border-slate-200 dark:border-slate-800 flex gap-2 bg-white dark:bg-slate-900">
+              <input id="ai-input" type="text" required placeholder="Ask PulseAI for advice or motivation..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition shadow-md shadow-indigo-500/10">Send</button>
             </form>
           </div>
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-            <h2 class="font-bold text-base">Your Tasks</h2>
-            <ul id="task-list" class="space-y-2 text-sm"></ul>
-          </div>
         </section>
 
-        <!-- Wellness View -->
-        <section id="view-wellness" class="hidden space-y-6">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-              <h3 class="font-bold text-base">Water Intake</h3>
-              <p class="text-3xl font-bold text-sky-600"><span id="water-count">0</span> / 8 glasses</p>
-              <button onclick="logWater()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">+1 Glass (+5 pts)</button>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-              <h3 class="font-bold text-base">Daily Mood</h3>
-              <div class="flex gap-2">
-                <button onclick="setMood('Energized')" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">Energized</button>
-                <button onclick="setMood('Focused')" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold">Focused</button>
-                <button onclick="setMood('Tired')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Tired</button>
-              </div>
-              <p class="text-xs text-slate-500">Current: <span id="current-mood" class="font-semibold text-slate-800">Not set</span></p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Admin Portal View -->
+        <!-- ADMIN PORTAL VIEW -->
         <section id="view-admin" class="hidden space-y-6">
-          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
-            <h2 class="font-bold text-amber-900">Owner Admin Portal</h2>
-            <p class="text-xs text-amber-700 mt-1">Only visible to sanjithpranav2008@gmail.com</p>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-            <h3 class="font-bold text-base">Recent Users</h3>
-            <div id="admin-users-list" class="text-sm text-slate-600 space-y-2">Loading...</div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-            <h3 class="font-bold text-base">Login Logs</h3>
-            <div id="admin-logs-list" class="text-sm text-slate-600 space-y-2">Loading...</div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-extrabold flex items-center gap-2">👑 Admin Portal</h2>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 text-xs font-bold">System Overview</span>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                <p class="text-xs text-slate-500 font-medium">Total Tasks</p>
+                <p class="text-2xl font-extrabold mt-1" id="admin-total-tasks">0</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                <p class="text-xs text-slate-500 font-medium">Total XP</p>
+                <p class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1" id="admin-total-xp">0</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                <p class="text-xs text-slate-500 font-medium">Active Users</p>
+                <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">1</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                <p class="text-xs text-slate-500 font-medium">App Status</p>
+                <p class="text-lg font-extrabold text-emerald-500 mt-1.5">Healthy</p>
+              </div>
+            </div>
           </div>
         </section>
-      </main>
 
-      <!-- Mobile Bottom Nav -->
-      <nav id="mobile-nav" class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around py-2.5 px-2 z-40">
-        <button onclick="switchView('dashboard')" class="text-xs font-semibold text-indigo-600">Dashboard</button>
-        <button onclick="switchView('wellness')" class="text-xs font-semibold text-slate-600">Wellness</button>
-        <button onclick="switchView('admin')" id="mobile-admin-btn" class="hidden text-xs font-semibold text-amber-600">Admin</button>
-      </nav>
+      </main>
     </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 py-2 flex justify-around items-center z-40">
+      <button onclick="switchView('dashboard')" class="flex flex-col items-center gap-1 text-indigo-600 dark:text-indigo-400 text-[11px] font-semibold">
+        <span class="text-lg">📊</span> Dashboard
+      </button>
+      <button onclick="switchView('wellness')" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 text-[11px] font-medium">
+        <span class="text-lg">🌱</span> Wellness
+      </button>
+      <button onclick="switchView('ai')" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 text-[11px] font-medium">
+        <span class="text-lg">🤖</span> PulseAI
+      </button>
+    </nav>
   </div>
 
-  <!-- Firebase & App Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, addDoc, getDoc, onSnapshot, query, orderBy, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pulseflow-default';
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCw3bCciM9_yhrrdmZfflgNaY-jsDA822s",
-      authDomain: "pulseflow-fa1fa.firebaseapp.com",
-      projectId: "pulseflow-fa1fa",
-      storageBucket: "pulseflow-fa1fa.firebasestorage.app",
-      messagingSenderId: "466244394054",
-      appId: "1:466244394054:web:e0989bb5253bac38783e47",
-      measurementId: "G-MDZTJQSLQH"
-    };
-
-    const ADMIN_EMAIL = "sanjithpranav2008@gmail.com";
-
-    function isOwnerAdmin(user) {
-      return Boolean(user && !user.isAnonymous && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
-    }
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-
+  <!-- App Logic -->
+  <script>
+    // State
     let state = {
       user: null,
+      xp: 0,
       points: 0,
+      level: 1,
+      tasks: [],
       water: 0,
-      currentView: 'dashboard',
-      unsubs: []
+      mood: 'Not set',
+      sleep: 0,
+      currentFilter: 'all',
+      timerSeconds: 25 * 60,
+      timerInterval: null,
+      timerRunning: false
     };
 
-    function showToast(msg, color = 'indigo') {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-${color}-600`;
-      setTimeout(() => t.classList.add('hidden'), 3000);
-    }
+    const STORAGE_KEY = 'pulseflow_data_v1';
 
-    window.switchView = function (viewId) {
-      if (viewId === 'admin' && !isOwnerAdmin(state.user)) {
-        showToast('Access denied: Admin Portal is restricted to the owner.', 'rose');
-        return;
-      }
-      state.currentView = viewId;
-      ['dashboard', 'wellness', 'admin'].forEach(v => {
-        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewId);
-      });
-      document.getElementById('header-title').textContent =
-        viewId === 'dashboard' ? 'Dashboard' : viewId === 'wellness' ? 'Wellness' : 'Admin Portal';
+    const titles = {
+      dashboard: 'Dashboard',
+      wellness: 'Wellness & Habits',
+      ai: 'PulseAI Agent',
+      admin: 'Admin Portal'
     };
 
-    document.getElementById('google-signin-btn').addEventListener('click', async () => {
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (err) {
-        console.error(err);
-        showToast('Sign-in failed: ' + err.message, 'rose');
-      }
+    // Auth simulation (Replace with Firebase Auth if needed)
+    document.getElementById('google-signin-btn').addEventListener('click', () => {
+      state.user = { name: 'Achiever', email: 'user@pulseflow.app', isAdmin: false };
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('user-display-name').textContent = state.user.name;
+      document.getElementById('user-email-label').textContent = state.user.email;
+      if (state.user.isAdmin) document.getElementById('sidebar-admin-btn').classList.remove('hidden');
+      renderTasks();
+      renderWaterIndicators();
+      updateStatsUI();
+      showToast('Welcome to PulseFlow! 🚀');
     });
 
-    const handleSignOut = () => signOut(auth);
-    document.getElementById('signout-btn').addEventListener('click', handleSignOut);
-    document.getElementById('mobile-signout-btn').addEventListener('click', handleSignOut);
+    function signOut() {
+      state.user = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+    }
+    document.getElementById('signout-btn').addEventListener('click', signOut);
+    document.getElementById('mobile-signout-btn').addEventListener('click', signOut);
+
+    // Theme Toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      html.classList.toggle('light');
+    });
+
+    // Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    // View Switching
+    function switchView(view) {
+      ['dashboard', 'wellness', 'ai', 'admin'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (navBtn) {
+          navBtn.classList.remove('bg-indigo-50', 'text-indigo-700', 'dark:bg-indigo-950/50', 'dark:text-indigo-300', 'font-semibold');
+          navBtn.classList.add('text-slate-600', 'dark:text-slate-300', 'font-medium');
+        }
+      });
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+      document.getElementById('header-title').textContent = titles[view] || 'PulseFlow';
+      const activeNav = document.getElementById(`nav-${view}`);
+      if (activeNav) {
+        activeNav.classList.add('bg-indigo-50', 'text-indigo-700', 'dark:bg-indigo-950/50', 'dark:text-indigo-300', 'font-semibold');
+        activeNav.classList.remove('text-slate-600', 'dark:text-slate-300', 'font-medium');
+      }
+      if (view === 'admin') {
+        document.getElementById('admin-total-tasks').textContent = state.tasks.length;
+        document.getElementById('admin-total-xp').textContent = state.xp;
+      }
+    }
+
+    // XP & Leveling
+    function addXP(amount, reason = '') {
+      state.xp += amount;
+      state.points += amount;
+      const newLevel = Math.floor(state.xp / 100) + 1;
+      if (newLevel > state.level) {
+        state.level = newLevel;
+        showToast(`🎉 Level Up! You are now LVL ${state.level}!`);
+      } else if (reason) {
+        showToast(`+${amount} XP: ${reason}`);
+      }
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      const xpInLevel = state.xp % 100;
+      const rank = state.level < 3 ? 'Novice' : state.level < 6 ? 'Focused' : 'Master';
+      document.getElementById('user-level-badge').textContent = `LVL ${state.level} ${rank}`;
+      document.getElementById('user-xp-ratio').textContent = `${xpInLevel} / 100 XP`;
+      document.getElementById('xp-bar').style.width = `${xpInLevel}%`;
+      document.getElementById('header-points').textContent = state.points;
+      const shopPts = document.getElementById('shop-points');
+      if (shopPts) shopPts.textContent = state.points;
+
+      const total = state.tasks.length;
+      const done = state.tasks.filter(t => t.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('daily-completion-pct').textContent = `${pct}%`;
+      document.getElementById('daily-progress-bar').style.width = `${pct}%`;
+      document.getElementById('daily-completion-stats').textContent = `${done} of ${total} tasks completed`;
+    }
+
+    // Audio Chime (Web Audio API)
+    function playCompletionChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // Warm ascending two-note bell (E5 -> G#5)
+        const notes = [659.25, 830.61];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.22);
+
+          gain.gain.setValueAtTime(0.001, now + i * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.25, now + i * 0.22 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.22 + 0.9);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + i * 0.22);
+          osc.stop(now + i * 0.22 + 0.95);
+        });
+      } catch (err) {
+        console.warn('Audio chime unavailable:', err);
+      }
+    }
+
+    // Pomodoro Timer
+    function updateTimerDisplay() {
+      const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+      const s = String(state.timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        btn.textContent = 'Resume';
+        document.getElementById('timer-status').textContent = 'Paused';
+      } else {
+        state.timerRunning = true;
+        btn.textContent = 'Pause';
+        document.getElementById('timer-status').textContent = 'Focusing...';
+        state.timerInterval = setInterval(() => {
+          if (state.timerSeconds > 0) {
+            state.timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(state.timerInterval);
+            state.timerRunning = false;
+            btn.textContent = 'Start';
+            document.getElementById('timer-status').textContent = 'Completed!';
+            playCompletionChime();
+            addXP(25, 'Focus Session Complete');
+            state.timerSeconds = 25 * 60;
+            updateTimerDisplay();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.timerSeconds = 25 * 60;
+      updateTimerDisplay();
+      document.getElementById('timer-toggle-btn').textContent = 'Start';
+      document.getElementById('timer-status').textContent = 'Focus Session';
+    }
 
     // Tasks
-    document.getElementById('task-form').addEventListener('submit', async (e) => {
+    document.getElementById('task-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!state.user) return;
       const input = document.getElementById('task-input');
-      const title = input.value.trim();
-      if (!title) return;
-      input.value = '';
-      await addDoc(collection(db, 'artifacts', appId, 'users', state.user.uid, 'tasks'), {
-        title,
-        done: false,
-        createdAt: new Date().toISOString()
+      const category = document.getElementById('task-category').value;
+      const priority = document.getElementById('task-priority').value;
+      state.tasks.unshift({
+        id: Date.now(),
+        title: input.value.trim(),
+        category,
+        priority,
+        done: false
       });
+      input.value = '';
+      renderTasks();
+      updateStatsUI();
       showToast('Task added!');
     });
 
-    window.toggleTask = async function (id, done) {
-      if (!state.user) return;
-      await updateDoc(doc(db, 'artifacts', appId, 'users', state.user.uid, 'tasks', id), { done: !done });
-      if (!done) {
-        state.points += 10;
-        document.getElementById('header-points').textContent = state.points;
-        await setDoc(doc(db, 'artifacts', appId, 'users', state.user.uid), { points: state.points }, { merge: true });
-        showToast('+10 pts earned!');
-      }
-    };
+    function toggleTask(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      if (task.done) addXP(10, 'Task completed');
+      renderTasks();
+      updateStatsUI();
+    }
 
-    window.deleteTask = async function (id) {
-      if (!state.user) return;
-      await deleteDoc(doc(db, 'artifacts', appId, 'users', state.user.uid, 'tasks', id));
-    };
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      renderTasks();
+      updateStatsUI();
+    }
 
-    window.logWater = async function () {
-      if (!state.user) return;
-      state.water = Math.min(8, state.water + 1);
-      state.points += 5;
-      document.getElementById('water-count').textContent = state.water;
-      document.getElementById('header-points').textContent = state.points;
-      await setDoc(doc(db, 'artifacts', appId, 'users', state.user.uid), { water: state.water, points: state.points }, { merge: true });
-      showToast('Hydration logged (+5 pts)');
-    };
+    function filterTasks(cat) {
+      state.currentFilter = cat;
+      renderTasks();
+    }
 
-    window.setMood = async function (mood) {
-      if (!state.user) return;
-      document.getElementById('current-mood').textContent = mood;
-      await setDoc(doc(db, 'artifacts', appId, 'users', state.user.uid), { mood }, { merge: true });
-      showToast(`Mood set to ${mood}`);
-    };
+    function renderTasks() {
+      const list = document.getElementById('task-list');
+      const filtered = state.currentFilter === 'all'
+        ? state.tasks
+        : state.tasks.filter(t => t.category === state.currentFilter);
 
-    onAuthStateChanged(auth, async (user) => {
-      state.unsubs.forEach(u => u());
-      state.unsubs = [];
-      state.user = user;
-
-      if (!user) {
-        document.getElementById('auth-screen').classList.remove('hidden');
-        document.getElementById('app-shell').classList.add('hidden');
+      if (filtered.length === 0) {
+        list.innerHTML = `<li class="text-slate-400 text-sm italic py-4 text-center">No tasks here yet. Add one above!</li>`;
         return;
       }
 
-      document.getElementById('auth-screen').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-      document.getElementById('user-email-label').textContent = user.email || 'Signed in';
+      const prioColors = {
+        High: 'bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300',
+        Medium: 'bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-300',
+        Low: 'bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-300'
+      };
 
-      const isAdmin = isOwnerAdmin(user);
-      document.getElementById('sidebar-admin-btn').classList.toggle('hidden', !isAdmin);
-      document.getElementById('mobile-admin-btn').classList.toggle('hidden', !isAdmin);
+      list.innerHTML = filtered.map(t => `
+        <li class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer shrink-0" />
+            <div class="min-w-0">
+              <p class="text-sm font-medium truncate ${t.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${t.title}</p>
+              <div class="flex gap-1.5 mt-1">
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold">${t.category}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${prioColors[t.priority] || ''}">${t.priority}</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="deleteTask(${t.id})" class="text-slate-400 hover:text-rose-500 text-xs font-bold px-2 py-1 rounded-lg transition">✕</button>
+        </li>
+      `).join('');
+    }
 
-      // Record login
-      const now = new Date().toISOString();
-      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', user.uid), {
-        email: user.email,
-        displayName: user.displayName || '',
-        lastLogin: now
-      }, { merge: true }).catch(() => {});
+    // Wellness: Water, Mood, Sleep, Habits, Rewards
+    function renderWaterIndicators() {
+      const container = document.getElementById('water-glass-indicators');
+      if (!container) return;
+      container.innerHTML = Array.from({ length: 8 }, (_, i) => `
+        <span class="w-4 h-4 rounded-full transition ${i < state.water ? 'bg-sky-500' : 'bg-slate-200 dark:bg-slate-700'}"></span>
+      `).join('');
+    }
 
-      await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'login_logs'), {
-        email: user.email,
-        timestamp: now
-      }).catch(() => {});
-
-      // Load user stats
-      const userSnap = await getDoc(doc(db, 'artifacts', appId, 'users', user.uid)).catch(() => null);
-      if (userSnap && userSnap.exists()) {
-        const d = userSnap.data();
-        state.points = d.points || 0;
-        state.water = d.water || 0;
-        document.getElementById('header-points').textContent = state.points;
+    function logWater() {
+      if (state.water < 8) {
+        state.water++;
         document.getElementById('water-count').textContent = state.water;
-        if (d.mood) document.getElementById('current-mood').textContent = d.mood;
+        renderWaterIndicators();
+        addXP(5, 'Hydration logged');
+      } else {
+        showToast('Daily water goal reached! 💧');
       }
+    }
 
-      // Listen to tasks
-      const unsubTasks = onSnapshot(collection(db, 'artifacts', appId, 'users', user.uid, 'tasks'), (snap) => {
-        const list = document.getElementById('task-list');
-        if (snap.empty) {
-          list.innerHTML = `<li class="text-slate-400 text-sm">No tasks yet. Add one above!</li>`;
-          return;
-        }
-        list.innerHTML = snap.docs.map(d => {
-          const t = d.data();
-          return `
-            <li class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50">
-              <button onclick="toggleTask('${d.id}', ${Boolean(t.done)})" class="flex-1 text-left ${t.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">
-                ${t.title}
-              </button>
-              <button onclick="deleteTask('${d.id}')" class="text-xs text-rose-500 hover:text-rose-700 font-semibold">Delete</button>
-            </li>`;
-        }).join('');
-      });
-      state.unsubs.push(unsubTasks);
+    function setMood(mood) {
+      state.mood = mood;
+      document.getElementById('current-mood').textContent = mood;
+      showToast(`Mood updated to ${mood}`);
+    }
 
-      // Admin listeners
-      if (isAdmin) {
-        const unsubUsers = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'users'), (snap) => {
-          const el = document.getElementById('admin-users-list');
-          el.innerHTML = snap.docs.map(d => {
-            const u = d.data();
-            return `<div class="p-2 rounded-lg bg-slate-50 border border-slate-100 flex justify-between"><span>${u.email}</span><span class="text-xs text-slate-400">${(u.lastLogin || '').slice(0, 10)}</span></div>`;
-          }).join('') || 'No users yet.';
-        }, (err) => console.error('Admin users error:', err));
-        state.unsubs.push(unsubUsers);
-
-        const unsubLogs = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'login_logs'), (snap) => {
-          const el = document.getElementById('admin-logs-list');
-          const logs = snap.docs.map(d => d.data()).sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || '')).slice(0, 15);
-          el.innerHTML = logs.map(l => `<div class="p-2 rounded-lg bg-slate-50 border border-slate-100 flex justify-between"><span>${l.email}</span><span class="text-xs text-slate-400">${(l.timestamp || '').replace('T', ' ').slice(0, 16)}</span></div>`).join('') || 'No logs yet.';
-        }, (err) => console.error('Admin logs error:', err));
-        state.unsubs.push(unsubLogs);
+    function logSleep() {
+      const val = parseFloat(document.getElementById('sleep-input').value);
+      if (isNaN(val) || val < 0 || val > 24) {
+        showToast('Enter valid sleep hours (0-24)');
+        return;
       }
+      state.sleep = val;
+      document.getElementById('sleep-hours').textContent = val;
+      document.getElementById('sleep-quality').textContent = val >= 7 ? 'Great rest! Optimal recovery.' : 'Try getting a bit more rest tonight.';
+      addXP(10, 'Sleep logged');
+    }
+
+    function toggleHabit(checkbox, name) {
+      if (checkbox.checked) {
+        addXP(15, `Completed: ${name}`);
+      }
+    }
+
+    function redeemReward(cost, name) {
+      if (state.points >= cost) {
+        state.points -= cost;
+        updateStatsUI();
+        showToast(`🎁 Redeemed: ${name}! Enjoy.`);
+      } else {
+        showToast(`Need ${cost - state.points} more pts for ${name}.`);
+      }
+    }
+
+    // PulseAI Chat
+    document.getElementById('ai-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('ai-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const box = document.getElementById('ai-chat-box');
+      box.innerHTML += `
+        <div class="flex justify-end">
+          <div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-sm max-w-[85%]">${text}</div>
+        </div>
+      `;
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+
+      setTimeout(() => {
+        const reply = generateAIReply(text);
+        box.innerHTML += `
+          <div class="flex gap-2.5 max-w-[85%]">
+            <div class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs shrink-0">🤖</div>
+            <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200">${reply}</div>
+          </div>
+        `;
+        box.scrollTop = box.scrollHeight;
+      }, 450);
     });
+
+    function generateAIReply(msg) {
+      const m = msg.toLowerCase();
+      if (m.includes('tired') || m.includes('sleep')) return 'Try taking a 5-minute walk away from your screen, drink a glass of water, and consider a short power nap if you got less than 7 hours of sleep.';
+      if (m.includes('focus') || m.includes('procrastinat')) return 'Start the 25-minute Focus Timer on your dashboard and commit to just the first 2 minutes of your highest-priority task. Momentum will do the rest!';
+      if (m.includes('task') || m.includes('plan')) return 'Break your biggest task into one tiny first step and add it to the Task Hub as a High priority item for +10 XP.';
+      return `Great point! Stay consistent—you currently have ${state.xp} XP and ${state.tasks.filter(t => !t.done).length} pending tasks. Let's knock out the next one together.`;
+    }
+
+    function clearChat() {
+      document.getElementById('ai-chat-box').innerHTML = `
+        <div class="flex gap-2.5 max-w-[85%]">
+          <div class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs shrink-0">🤖</div>
+          <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200">
+            Chat cleared. How can I help you stay in flow today?
+          </div>
+        </div>
+      `;
+    }
   </script>
 </body>
 </html>
